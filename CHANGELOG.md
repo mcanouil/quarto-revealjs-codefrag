@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: An annotation tooltip on a highlight step now sits next to the marker that the reader sees. Before, it followed the marker in the unscrolled code, so it drifted down the slide and could leave it.
+
 ## 1.2.2 (2026-11-28)
 
 - build: Update the vendored Lua modules to 2.14.0 and the schema module to 2.4.0.

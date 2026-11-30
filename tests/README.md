@@ -33,6 +33,18 @@ quarto render tests
 node tests/check-warnings.mjs
 ```
 
+## `check-tooltip-position.mjs`
+
+Loads `failing-bugs.html`, steps through the "Bug C" slide, and makes sure that each annotation tooltip sits next to the marker in the visible highlight copy and stays inside the slide.
+Reveal.js scrolls each highlight copy to its lines, so this marker can be far from the marker in the original code.
+
+Render the fixture first, then run the check from the project root:
+
+```bash
+quarto render tests
+node tests/check-tooltip-position.mjs
+```
+
 ## `check-no-errors.mjs`
 
 Loads `../index.html`, walks every fragment forward then backward, and asserts no `console.error` was emitted.

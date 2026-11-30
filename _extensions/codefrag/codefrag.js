@@ -64,6 +64,23 @@ window.RevealJsCodefrag = function () {
   }
 
   /**
+   * Reveal.js scrolls each highlight copy to its lines, but not the original
+   * code, so the anchor that the reader sees is the one in the top visible copy.
+   * @param {string} targetCell
+   * @param {string} targetAnnotation
+   * @returns {Element|null} Anchor in the last visible highlight copy, else the
+   *   first matching anchor.
+   */
+  function findShownAnchor(targetCell, targetAnnotation) {
+    const anchors = document.querySelectorAll(buildAnchorSelector(targetCell, targetAnnotation));
+    let shown = null;
+    for (const anchor of anchors) {
+      if (anchor.closest(`${SEL_HIGHLIGHT_FRAGMENT}.visible`)) shown = anchor;
+    }
+    return shown ?? anchors[0] ?? null;
+  }
+
+  /**
    * @param {Object} config
    * @returns {Object} Plugin options namespace, or an empty object.
    */
@@ -343,8 +360,7 @@ window.RevealJsCodefrag = function () {
    * @param {string} targetAnnotation
    */
   function showAnnotationTooltip(targetCell, targetAnnotation) {
-    const selector = buildAnchorSelector(targetCell, targetAnnotation);
-    const anchor = document.querySelector(selector);
+    const anchor = findShownAnchor(targetCell, targetAnnotation);
     if (!anchor) return;
 
     const slide = anchor.closest("section");
