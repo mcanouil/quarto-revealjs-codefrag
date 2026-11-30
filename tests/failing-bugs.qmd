@@ -83,3 +83,52 @@ step_40 <- 40
 
 1. Near the top.
 2. Near the bottom.
+
+## Bug D: tooltip of a line outside the highlight step
+
+The note is on a line that the highlight step scrolls out of view, so its tooltip must stay on the code block.
+
+```{.r code-line-numbers="|29-33"}
+step_01 <- 1
+step_02 <- 2  # <1>
+step_03 <- 3
+step_04 <- 4
+step_05 <- 5
+step_06 <- 6
+step_07 <- 7
+step_08 <- 8
+step_09 <- 9
+step_10 <- 10
+step_11 <- 11
+step_12 <- 12
+step_13 <- 13
+step_14 <- 14
+step_15 <- 15
+step_16 <- 16
+step_17 <- 17
+step_18 <- 18
+step_19 <- 19
+step_20 <- 20
+step_21 <- 21
+step_22 <- 22
+step_23 <- 23
+step_24 <- 24
+step_25 <- 25
+step_26 <- 26
+step_27 <- 27
+step_28 <- 28
+step_29 <- 29
+step_30 <- 30
+step_31 <- 31
+step_32 <- 32
+step_33 <- 33
+step_34 <- 34
+step_35 <- 35
+step_36 <- 36
+step_37 <- 37
+step_38 <- 38
+step_39 <- 39
+step_40 <- 40
+```
+
+1. Outside the step.

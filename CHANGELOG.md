@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- fix: An annotation tooltip on a highlight step now sits next to the marker that the reader sees. Before, it followed the marker in the unscrolled code, so it drifted down the slide and could leave it.
+- fix: An annotation tooltip on a highlight step now sits next to the marker that the reader sees, on the slide and in the PDF export. Before, it followed the marker in the unscrolled code, so it drifted down the slide and could leave it.
 
 ## 1.2.2 (2026-11-28)
 

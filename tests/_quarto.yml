@@ -7,3 +7,4 @@ project:
     - rm -rf _extensions
   render:
     - failing-bugs.qmd
+    - tooltip-pdf.qmd
