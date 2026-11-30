@@ -72,12 +72,9 @@ window.RevealJsCodefrag = function () {
    *   first matching anchor.
    */
   function findShownAnchor(targetCell, targetAnnotation) {
-    const anchors = document.querySelectorAll(buildAnchorSelector(targetCell, targetAnnotation));
-    let shown = null;
-    for (const anchor of anchors) {
-      if (anchor.closest(`${SEL_HIGHLIGHT_FRAGMENT}.visible`)) shown = anchor;
-    }
-    return shown ?? anchors[0] ?? null;
+    const selector = buildAnchorSelector(targetCell, targetAnnotation);
+    const shown = document.querySelectorAll(`${SEL_HIGHLIGHT_FRAGMENT}.visible ${selector}`);
+    return shown[shown.length - 1] ?? document.querySelector(selector);
   }
 
   /**
