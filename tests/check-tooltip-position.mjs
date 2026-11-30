@@ -120,7 +120,7 @@ function measurePdfPages() {
       const marker = top?.querySelector(
         `.code-annotation-anchor[data-target-annotation="${dt?.dataset.targetAnnotation}"]`
       );
-      if (!marker) return { page: index, note, gap: Infinity };
+      if (!marker) return { page: index, note, error: "no marker for its annotation" };
       const box = tip.firstElementChild.getBoundingClientRect();
       const mark = marker.getBoundingClientRect();
       const gap = Math.min(Math.abs(box.bottom - mark.top), Math.abs(box.top - mark.bottom));
@@ -160,11 +160,20 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1050, height: 700 });
   await page.goto(`file://${PDF_HTML}?print-pdf`, { waitUntil: "networkidle0" });
-  await page.waitForFunction(() => document.querySelectorAll("[data-tippy-root]").length >= 2);
+  try {
+    await page.waitForFunction(
+      () => document.querySelectorAll("[data-tippy-root]").length >= 2,
+      { timeout: 10_000 }
+    );
+  } catch {
+    // The count check below reports how many tooltips appeared.
+  }
   const tips = await page.evaluate(measurePdfPages);
   if (tips.length < 2) failures.push(`print mode: ${tips.length} tooltip(s), expected 2`);
   for (const tip of tips) {
-    if (tip.gap > MAX_GAP_PX) {
+    if (tip.error) {
+      failures.push(`print mode page ${tip.page}: "${tip.note}" has ${tip.error}`);
+    } else if (tip.gap > MAX_GAP_PX) {
       failures.push(`print mode page ${tip.page}: "${tip.note}" is ${tip.gap}px from its marker`);
     }
   }
