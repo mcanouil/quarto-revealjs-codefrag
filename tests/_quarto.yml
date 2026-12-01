@@ -11,3 +11,4 @@ project:
     - options-disabled.qmd
     - options-callback.qmd
     - options-missing-callback.qmd
+    - options-no-patch.qmd

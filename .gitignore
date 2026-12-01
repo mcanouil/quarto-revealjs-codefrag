@@ -13,6 +13,8 @@ tests/options-callback.html
 tests/options-callback_files/
 tests/options-missing-callback.html
 tests/options-missing-callback_files/
+tests/options-no-patch.html
+tests/options-no-patch_files/
 index.html
 screenshots/
 /.quarto/

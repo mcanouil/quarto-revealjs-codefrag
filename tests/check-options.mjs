@@ -11,9 +11,12 @@
  * Last, loads options-missing-callback.html, whose deck names a function
  * that no script defines, and asserts that the plugin writes one warning and
  * no error while stepping through the annotations.
+ * Finally, loads options-no-patch.html, whose deck sets
+ * `patch-tooltip-overflow: false` around a clipping container, and asserts
+ * that the tooltip stays in the container Quarto picks, not the slide.
  *
  * Run: `node tests/check-options.mjs` from the project root.
- * Requires the three options-*.html decks beside this file, produced by
+ * Requires the four options-*.html decks beside this file, produced by
  * `quarto render tests`, and puppeteer available via the same resolution
  * rules as fragment-map.mjs.
  */
@@ -26,6 +29,7 @@ const TESTS_DIR = dirname(fileURLToPath(import.meta.url));
 const TARGET_HTML = resolve(TESTS_DIR, "options-disabled.html");
 const CALLBACK_HTML = resolve(TESTS_DIR, "options-callback.html");
 const MISSING_CALLBACK_HTML = resolve(TESTS_DIR, "options-missing-callback.html");
+const NO_PATCH_HTML = resolve(TESTS_DIR, "options-no-patch.html");
 
 async function loadPuppeteer() {
   const tryPaths = [
@@ -48,7 +52,7 @@ async function loadPuppeteer() {
   );
 }
 
-for (const html of [TARGET_HTML, CALLBACK_HTML, MISSING_CALLBACK_HTML]) {
+for (const html of [TARGET_HTML, CALLBACK_HTML, MISSING_CALLBACK_HTML, NO_PATCH_HTML]) {
   if (!existsSync(html)) {
     process.stderr.write(`${html} not found. Run \`quarto render tests\` first.\n`);
     process.exit(1);
@@ -124,6 +128,34 @@ try {
   const errors = messages.filter((msg) => msg.type === "error");
   if (errors.length > 0) {
     failures.push(`console error with a missing callback: ${errors[0].text}`);
+  }
+  await missingPage.close();
+
+  const noPatchPage = await browser.newPage();
+  await noPatchPage.goto(`file://${NO_PATCH_HTML}#/annotated-code`, { waitUntil: "networkidle0" });
+  await noPatchPage.waitForFunction(() => typeof Reveal !== "undefined" && Reveal.isReady());
+  await noPatchPage.evaluate(() => Reveal.next());
+  const tooltipShown = await noPatchPage
+    .waitForFunction(
+      () =>
+        [...document.querySelectorAll("[data-tippy-root]")].some(
+          (root) => getComputedStyle(root).visibility !== "hidden"
+        ),
+      { timeout: 5_000 }
+    )
+    .then(() => true, () => false);
+  if (!tooltipShown) {
+    failures.push("no tooltip on the patch-tooltip-overflow: false deck");
+  } else {
+    const parent = await noPatchPage.evaluate(() => {
+      const root = [...document.querySelectorAll("[data-tippy-root]")].find(
+        (item) => getComputedStyle(item).visibility !== "hidden"
+      );
+      return root.parentElement.matches("section") ? "slide" : root.parentElement.className;
+    });
+    if (parent === "slide") {
+      failures.push("patch-tooltip-overflow: false still moved the tooltip to the slide");
+    }
   }
 } finally {
   await browser.close();

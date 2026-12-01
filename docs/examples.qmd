@@ -446,7 +446,8 @@ extensions:
     patch-tooltip-overflow: true
 ```
 
-Set `enabled: false` to keep the annotations as Quarto makes them, with no fragments.
+Set `enabled: false` to stop the plugin from turning the annotations into fragments.
+The tooltip overflow fix still applies, unless you also set `patch-tooltip-overflow: false`.
 Set `patch-tooltip-overflow: false` to keep the tooltip container that Quarto picks.
 The [Reference](reference.qmd#options) describes each option.
 
