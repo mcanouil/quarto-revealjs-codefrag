@@ -386,16 +386,20 @@ extensions:
 
 ## `on-annotation-shown` Hook
 
-Register a JavaScript callback to react to annotation reveals (analytics, voiceover, custom UI):
+Name a global function to run each time an annotation tooltip shows:
+
+```yaml
+extensions:
+  codefrag:
+    on-annotation-shown: logAnnotation
+```
+
+Define the function in a script, for example through `include-in-header`:
 
 ```html
 <script>
-  window.revealConfig = window.revealConfig || {};
-  window.revealConfig.extensions = window.revealConfig.extensions || {};
-  window.revealConfig.extensions.codefrag = {
-    "on-annotation-shown": function (info) {
-      console.log("Annotation shown:", info.targetCell, info.targetAnnotation);
-    },
+  window.logAnnotation = function (info) {
+    console.log("Annotation shown:", info.targetCell, info.targetAnnotation);
   };
 </script>
 ```
