@@ -8,9 +8,12 @@
  * Then loads options-callback.html, rendered from a deck that names a global
  * function in `on-annotation-shown`, steps to each annotation, and asserts
  * that the function runs for each one.
+ * Last, loads options-missing-callback.html, whose deck names a function
+ * that no script defines, and asserts that the plugin writes one warning and
+ * no error while stepping through the annotations.
  *
  * Run: `node tests/check-options.mjs` from the project root.
- * Requires options-disabled.html and options-callback.html, beside this file, produced by
+ * Requires the three options-*.html decks beside this file, produced by
  * `quarto render tests`, and puppeteer available via the same resolution
  * rules as fragment-map.mjs.
  */
@@ -22,6 +25,7 @@ import { fileURLToPath } from "node:url";
 const TESTS_DIR = dirname(fileURLToPath(import.meta.url));
 const TARGET_HTML = resolve(TESTS_DIR, "options-disabled.html");
 const CALLBACK_HTML = resolve(TESTS_DIR, "options-callback.html");
+const MISSING_CALLBACK_HTML = resolve(TESTS_DIR, "options-missing-callback.html");
 
 async function loadPuppeteer() {
   const tryPaths = [
@@ -44,7 +48,7 @@ async function loadPuppeteer() {
   );
 }
 
-for (const html of [TARGET_HTML, CALLBACK_HTML]) {
+for (const html of [TARGET_HTML, CALLBACK_HTML, MISSING_CALLBACK_HTML]) {
   if (!existsSync(html)) {
     process.stderr.write(`${html} not found. Run \`quarto render tests\` first.\n`);
     process.exit(1);
@@ -86,6 +90,34 @@ try {
   const shown = await callbackPage.evaluate(() => window.codefragShownLog);
   if (shown.join(",") !== "1,2,3") {
     failures.push(`on-annotation-shown ran for annotations [${shown.join(",")}], expected [1,2,3]`);
+  }
+  await callbackPage.close();
+
+  const missingPage = await browser.newPage();
+  const messages = [];
+  missingPage.on("console", (msg) => messages.push({ type: msg.type(), text: msg.text() }));
+  await missingPage.goto(`file://${MISSING_CALLBACK_HTML}#/annotated-code`, { waitUntil: "networkidle0" });
+  await missingPage.waitForFunction(() => typeof Reveal !== "undefined" && Reveal.isReady());
+  for (const note of ["Load dplyr.", "Pipe mtcars.", "Filter rows."]) {
+    await missingPage.evaluate(() => Reveal.next());
+    await missingPage.waitForFunction(
+      (text) =>
+        [...document.querySelectorAll("[data-tippy-root]")].some(
+          (root) => getComputedStyle(root).visibility !== "hidden" && root.textContent.trim() === text
+        ),
+      { timeout: 5_000 },
+      note
+    );
+  }
+  const warnings = messages.filter(
+    (msg) => msg.type === "warn" && msg.text.includes("[codefrag] on-annotation-shown names")
+  );
+  if (warnings.length !== 1) {
+    failures.push(`${warnings.length} missing-callback warning(s) over 3 tooltips, expected 1`);
+  }
+  const errors = messages.filter((msg) => msg.type === "error");
+  if (errors.length > 0) {
+    failures.push(`console error with a missing callback: ${errors[0].text}`);
   }
 } finally {
   await browser.close();

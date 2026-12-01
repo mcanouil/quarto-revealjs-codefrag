@@ -10,3 +10,4 @@ project:
     - tooltip-pdf.qmd
     - options-disabled.qmd
     - options-callback.qmd
+    - options-missing-callback.qmd

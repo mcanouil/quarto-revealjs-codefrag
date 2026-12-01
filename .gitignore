@@ -11,6 +11,8 @@ tests/options-disabled.html
 tests/options-disabled_files/
 tests/options-callback.html
 tests/options-callback_files/
+tests/options-missing-callback.html
+tests/options-missing-callback_files/
 index.html
 screenshots/
 /.quarto/
