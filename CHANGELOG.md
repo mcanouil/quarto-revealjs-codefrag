@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.3.0 (2026-12-01)
+
 - fix: An annotation tooltip on a highlight step now sits next to the marker that the reader sees, on the slide and in the PDF export. Before, it followed the marker in the unscrolled code, so it drifted down the slide and could leave it.
 - feat: Check the attributes of each code block against the schema while the document is built, and report a value of `code-annotation-fragment-indices` that is not a list of numbers separated by commas. The check runs when the document lists `codefrag` under `filters`.
 - build: Update the vendored Lua modules to 2.15.1 and the schema module to 2.5.0.
