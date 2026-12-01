@@ -208,8 +208,6 @@ window.RevealJsCodefrag = function () {
 
   /**
    * Emit a warning when a fragment-index list contains invalid tokens.
-   * Centralises the "early validation" phase so each consumer of
-   * parseFragmentIndices() reports identically with cell context.
    *
    * @param {string} attribute - Source attribute name for the warning.
    * @param {Array<{ position: number, value: string }>} invalid - Bad tokens.
@@ -502,8 +500,8 @@ window.RevealJsCodefrag = function () {
    * Annotations matched to a highlight clone share its fragment index
    * (same step). Unmatched annotations are appended after the highest
    * fragment index on the slide, one per new step, to avoid colliding
-   * with other fragments. Highlight-clone indices (set by Phase 1 and/or
-   * Reveal.js sortAll) are never rewritten.
+   * with other fragments. Highlight-clone indices (set by Quarto's
+   * line-highlight plugin and/or Reveal.js sortAll) are never rewritten.
    */
   function setupLineHighlightAnnotations() {
     const pendingBlocks = document.querySelectorAll(
