@@ -41,6 +41,8 @@ extensions:
 : Options under `extensions.codefrag`. {.striped .hover tbl-colwidths="[26,10,64]"}
 
 `on-annotation-shown` receives `{ anchor, slide, targetCell, targetAnnotation, tippy }`, and an exception it throws is written to the console rather than stopping navigation.
+On a highlight step, `anchor` and `tippy` are those of the marker that the reader sees, in the visible highlight copy.
+When no visible copy shows the line, they are those of the marker in the original code.
 
 ::: {.callout-important}
 

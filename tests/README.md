@@ -33,6 +33,22 @@ quarto render tests
 node tests/check-warnings.mjs
 ```
 
+## `check-tooltip-position.mjs`
+
+Loads `failing-bugs.html`, steps through the "Bug C" and "Bug D" slides, and makes sure that each annotation tooltip stays inside the slide.
+The tooltip must sit next to the marker in the visible highlight copy, or on the code block when the step scrolls the marker out of view.
+Reveal.js scrolls each highlight copy to its lines, so this marker can be far from the marker in the original code.
+The check then opens `tooltip-pdf.html` in print mode, with `pdf-separate-fragments: true`, and makes sure that the tooltip on each page sits next to its marker.
+
+The fixtures are `failing-bugs.qmd` and `tooltip-pdf.qmd`, in this directory.
+
+Render the fixture first, then run the check from the project root:
+
+```bash
+quarto render tests
+node tests/check-tooltip-position.mjs
+```
+
 ## `check-no-errors.mjs`
 
 Loads `../index.html`, walks every fragment forward then backward, and asserts no `console.error` was emitted.

@@ -64,6 +64,38 @@ window.RevealJsCodefrag = function () {
   }
 
   /**
+   * @param {Element} anchor
+   * @returns {boolean} True if the anchor is inside the scrolled window of its code.
+   */
+  function isInCodeWindow(anchor) {
+    const code = anchor.closest("code");
+    if (!code) return false;
+    const mark = anchor.getBoundingClientRect();
+    const frame = code.getBoundingClientRect();
+    return mark.top >= frame.top && mark.bottom <= frame.bottom;
+  }
+
+  /**
+   * Reveal.js scrolls each highlight copy to its lines, but not the original
+   * code, so the anchor that the reader sees can be in any visible copy.
+   * @param {ParentNode} root Element or document to search.
+   * @param {string} targetCell
+   * @param {string} targetAnnotation
+   * @returns {Element|null} Anchor in the top visible copy (highlight copies,
+   *   then the original code) that shows its line, else the anchor in the top
+   *   visible copy.
+   */
+  function findShownAnchor(root, targetCell, targetAnnotation) {
+    const selector = buildAnchorSelector(targetCell, targetAnnotation);
+    const candidates = [
+      ...root.querySelectorAll(`${SEL_HIGHLIGHT_FRAGMENT}.visible ${selector}`),
+    ].reverse();
+    const original = root.querySelector(`code:not(.fragment) > ${selector}`);
+    if (original) candidates.push(original);
+    return candidates.find(isInCodeWindow) ?? candidates[0] ?? null;
+  }
+
+  /**
    * @param {Object} config
    * @returns {Object} Plugin options namespace, or an empty object.
    */
@@ -343,8 +375,7 @@ window.RevealJsCodefrag = function () {
    * @param {string} targetAnnotation
    */
   function showAnnotationTooltip(targetCell, targetAnnotation) {
-    const selector = buildAnchorSelector(targetCell, targetAnnotation);
-    const anchor = document.querySelector(selector);
+    const anchor = findShownAnchor(document, targetCell, targetAnnotation);
     if (!anchor) return;
 
     const slide = anchor.closest("section");
@@ -801,8 +832,7 @@ window.RevealJsCodefrag = function () {
   function showPdfAnnotation(page, targetCell, targetAnnotation) {
     if (typeof window.tippy !== "function") return;
 
-    const selector = buildAnchorSelector(targetCell, targetAnnotation);
-    const anchor = page.querySelector(selector);
+    const anchor = findShownAnchor(page, targetCell, targetAnnotation);
     if (!anchor) return;
 
     // Find the annotation content from the description list on this page.
@@ -908,14 +938,14 @@ window.RevealJsCodefrag = function () {
       for (let i = 1; i < steps.length; i++) {
         const clone = pageElement.cloneNode(true);
         setFragmentState(clone, steps[i].index, steps[i].index);
+        // findShownAnchor reads the layout, which a detached clone does not have.
+        insertAfter.parentNode.insertBefore(clone, insertAfter.nextSibling);
+        insertAfter = clone;
         showPdfAnnotation(
           clone,
           steps[i].targetCell,
           steps[i].targetAnnotation
         );
-
-        insertAfter.parentNode.insertBefore(clone, insertAfter.nextSibling);
-        insertAfter = clone;
       }
     }
   }
