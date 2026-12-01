@@ -9,3 +9,4 @@ project:
     - failing-bugs.qmd
     - tooltip-pdf.qmd
     - options-disabled.qmd
+    - options-callback.qmd

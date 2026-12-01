@@ -53,6 +53,7 @@ node tests/check-tooltip-position.mjs
 
 Loads `options-disabled.html`, rendered from a deck that sets `enabled: false` and `patch-tooltip-overflow: false` under `extensions.codefrag`.
 It makes sure that both values reach the RevealJS deck configuration, and that the plugin adds no annotation fragment.
+It then loads `options-callback.html`, whose deck names a global function in `on-annotation-shown`, and makes sure that the function runs for each annotation.
 
 Render the fixture first, then run the check from the project root:
 

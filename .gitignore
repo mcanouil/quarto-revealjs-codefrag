@@ -9,6 +9,8 @@ tests/tooltip-pdf.html
 tests/tooltip-pdf_files/
 tests/options-disabled.html
 tests/options-disabled_files/
+tests/options-callback.html
+tests/options-callback_files/
 index.html
 screenshots/
 /.quarto/

@@ -20,8 +20,8 @@
  *   codefrag:
  *     enabled: true            # default
  *     patch-tooltip-overflow: true  # default; set false to keep Quarto's appendTo
+ *     on-annotation-shown: myHandler  # name of a global function, window.myHandler
  * ```
- * `on-annotation-shown` must be a function, which YAML cannot express.
  *
  * Custom annotation fragment indices:
  * ```{.r code-annotation-fragment-indices="2,4,6"}
@@ -123,14 +123,16 @@ window.RevealJsCodefrag = function () {
 
   /**
    * @param {Object} config
-   * @returns {Function|null} User callback invoked after an annotation shows.
+   * @returns {string|null} Name of the global function to run after an
+   *   annotation shows.
    */
   function getOnAnnotationShown(config) {
     const value = getCodefragOptions(config)["on-annotation-shown"];
-    return typeof value === "function" ? value : null;
+    return typeof value === "string" && value.trim() !== "" ? value.trim() : null;
   }
 
-  let onAnnotationShownCallback = null;
+  let onAnnotationShownName = null;
+  let warnedMissingCallback = false;
   let patchTooltipOverflow = true;
 
   /**
@@ -165,16 +167,28 @@ window.RevealJsCodefrag = function () {
   }
 
   /**
-   * Run the user-supplied onAnnotationShown callback, swallowing any
+   * Run the global function named by `on-annotation-shown`, swallowing any
    * exception with a console.error so a faulty hook cannot break navigation.
+   * The name is looked up on each call, so a script that loads after the
+   * plugin can still define the function.
    *
    * @param {Element} anchor
    * @param {Element|null} slide
    */
   function fireAnnotationShown(anchor, slide) {
-    if (!onAnnotationShownCallback) return;
+    if (!onAnnotationShownName) return;
+    const callback = window[onAnnotationShownName];
+    if (typeof callback !== "function") {
+      if (!warnedMissingCallback) {
+        warnedMissingCallback = true;
+        console.warn(
+          `[codefrag] on-annotation-shown names "${onAnnotationShownName}", but window.${onAnnotationShownName} is not a function. Define it in a script, for example through include-in-header.`
+        );
+      }
+      return;
+    }
     try {
-      onAnnotationShownCallback({
+      callback({
         anchor,
         slide,
         targetCell: anchor.dataset.targetCell,
@@ -974,7 +988,7 @@ window.RevealJsCodefrag = function () {
     init: function (deck) {
       const config = deck.getConfig();
       patchTooltipOverflow = getPatchTooltipOverflow(config);
-      onAnnotationShownCallback = getOnAnnotationShown(config);
+      onAnnotationShownName = getOnAnnotationShown(config);
 
       if (patchTooltipOverflow) deck.on("ready", patchAnnotationTooltips);
 

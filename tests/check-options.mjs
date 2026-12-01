@@ -5,9 +5,12 @@
  * `enabled: false` and `patch-tooltip-overflow: false`, and asserts that the
  * options reach the Reveal.js configuration and that codefrag adds no
  * annotation fragment.
+ * Then loads options-callback.html, rendered from a deck that names a global
+ * function in `on-annotation-shown`, steps to each annotation, and asserts
+ * that the function runs for each one.
  *
  * Run: `node tests/check-options.mjs` from the project root.
- * Requires options-disabled.html, beside this file, produced by
+ * Requires options-disabled.html and options-callback.html, beside this file, produced by
  * `quarto render tests`, and puppeteer available via the same resolution
  * rules as fragment-map.mjs.
  */
@@ -18,6 +21,7 @@ import { fileURLToPath } from "node:url";
 
 const TESTS_DIR = dirname(fileURLToPath(import.meta.url));
 const TARGET_HTML = resolve(TESTS_DIR, "options-disabled.html");
+const CALLBACK_HTML = resolve(TESTS_DIR, "options-callback.html");
 
 async function loadPuppeteer() {
   const tryPaths = [
@@ -40,9 +44,11 @@ async function loadPuppeteer() {
   );
 }
 
-if (!existsSync(TARGET_HTML)) {
-  process.stderr.write(`${TARGET_HTML} not found. Run \`quarto render tests\` first.\n`);
-  process.exit(1);
+for (const html of [TARGET_HTML, CALLBACK_HTML]) {
+  if (!existsSync(html)) {
+    process.stderr.write(`${html} not found. Run \`quarto render tests\` first.\n`);
+    process.exit(1);
+  }
 }
 
 const puppeteer = await loadPuppeteer();
@@ -63,6 +69,28 @@ try {
   }
   if (state.fragments !== 0) {
     failures.push(`${state.fragments} annotation fragment(s) on a deck with enabled: false`);
+  }
+  await page.close();
+
+  const callbackPage = await browser.newPage();
+  await callbackPage.goto(`file://${CALLBACK_HTML}#/annotated-code`, { waitUntil: "networkidle0" });
+  await callbackPage.waitForFunction(() => typeof Reveal !== "undefined" && Reveal.isReady());
+  // codefrag batches tooltip updates per animation frame, so wait for each step.
+  for (let step = 1; step <= 3; step++) {
+    await callbackPage.evaluate(() => Reveal.next());
+    try {
+      await callbackPage.waitForFunction(
+        (count) => window.codefragShownLog.length >= count,
+        { timeout: 5_000 },
+        step
+      );
+    } catch {
+      // The comparison below reports what the callback received.
+    }
+  }
+  const shown = await callbackPage.evaluate(() => window.codefragShownLog);
+  if (shown.join(",") !== "1,2,3") {
+    failures.push(`on-annotation-shown ran for annotations [${shown.join(",")}], expected [1,2,3]`);
   }
 } finally {
   await browser.close();

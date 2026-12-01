@@ -386,8 +386,23 @@ extensions:
 
 ## `on-annotation-shown` Hook
 
-A document cannot set this callback: YAML has no function type, so the plugin ignores the value.
-To react to an annotation, listen for the RevealJS `fragmentshown` event and check for the `code-annotation-fragment` class.
+Name a global function to run each time an annotation tooltip shows:
+
+```yaml
+extensions:
+  codefrag:
+    on-annotation-shown: logAnnotation
+```
+
+Define the function in a script, for example through `include-in-header`:
+
+```html
+<script>
+  window.logAnnotation = function (info) {
+    console.log("Annotation shown:", info.targetCell, info.targetAnnotation);
+  };
+</script>
+```
 
 ## Features {.smaller}
 
