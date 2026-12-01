@@ -3,6 +3,7 @@
 ## Unreleased
 
 - fix: An annotation tooltip on a highlight step now sits next to the marker that the reader sees, on the slide and in the PDF export. Before, it followed the marker in the unscrolled code, so it drifted down the slide and could leave it.
+- fix: In the default PDF export, each annotation page now shows only its own tooltip. Before, a page also showed the tooltip of the page before it.
 
 ## 1.2.2 (2026-11-28)
 

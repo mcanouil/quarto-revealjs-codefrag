@@ -924,6 +924,7 @@ window.RevealJsCodefrag = function () {
       if (steps.length === 0) continue;
 
       const pageElement = slide.closest(".pdf-page") || slide;
+      const template = pageElement.cloneNode(true);
 
       // Show annotation 0 on the original page.
       setFragmentState(pageElement, steps[0].index, steps[0].index);
@@ -936,7 +937,7 @@ window.RevealJsCodefrag = function () {
       // Clone for each remaining annotation step.
       let insertAfter = pageElement;
       for (let i = 1; i < steps.length; i++) {
-        const clone = pageElement.cloneNode(true);
+        const clone = template.cloneNode(true);
         setFragmentState(clone, steps[i].index, steps[i].index);
         // findShownAnchor reads the layout, which a detached clone does not have.
         insertAfter.parentNode.insertBefore(clone, insertAfter.nextSibling);

@@ -202,6 +202,35 @@ try {
       failures.push(`print mode page ${tip.page}: "${tip.note}" is ${tip.gap}px from its marker`);
     }
   }
+  await page.close();
+
+  // failing-bugs.qmd keeps the default pdf-separate-fragments: false, so
+  // codefrag copies each page for each annotation step.
+  const defaultPage = await browser.newPage();
+  await defaultPage.setViewport({ width: 1050, height: 700 });
+  await defaultPage.goto(`file://${TARGET_HTML}?print-pdf`, { waitUntil: "networkidle0" });
+  await defaultPage.waitForFunction(
+    () => document.querySelectorAll("[data-tippy-root]").length > 0,
+    { timeout: 10_000 }
+  );
+  const notesPerPage = await defaultPage.evaluate(() =>
+    [...document.querySelectorAll(".pdf-page")].map((pdfPage) =>
+      [...pdfPage.querySelectorAll("[data-tippy-root]")].map((tip) => tip.textContent.trim())
+    )
+  );
+  for (const [index, notes] of notesPerPage.entries()) {
+    if (notes.length > 1) {
+      failures.push(`default print mode page ${index}: ${notes.length} tooltips (${notes.join(" | ")})`);
+    }
+  }
+  const pdfNotes = await defaultPage.evaluate(measurePdfPages);
+  for (const tip of pdfNotes) {
+    if (tip.error) {
+      failures.push(`default print mode page ${tip.page}: "${tip.note}" has ${tip.error}`);
+    } else if (tip.gap > MAX_GAP_PX) {
+      failures.push(`default print mode page ${tip.page}: "${tip.note}" is ${tip.gap}px from its marker`);
+    }
+  }
 } finally {
   await browser.close();
 }
