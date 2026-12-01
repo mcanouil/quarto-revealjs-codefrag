@@ -67,8 +67,9 @@ A code block can say when each annotation appears, rather than taking them in or
 : Attributes accepted on a code block. {.striped .hover tbl-colwidths="[40,60]"}
 
 To set when each highlight step appears, use the Quarto attribute `code-line-fragment-indices` on a block that has a stepped `code-line-numbers`.
-It takes one value for each highlight step after the first: `"2,4,6"`.
-Quarto checks the list when it renders the deck, and ignores the list with a warning if it is not valid.
+It takes one non-negative integer for each highlight step after the first, in strictly increasing order: `"2,4,6"`.
+Quarto checks the list when it renders the deck.
+If the list is not valid, Quarto writes a warning, ignores the whole list, and gives the steps the next free indices.
 The plugin pairs the annotations with the highlight steps after Quarto sets these indices.
 
 In `code-annotation-fragment-indices`, a token that is not a number writes a console warning and leaves that slot without an index, rather than failing the slide.
