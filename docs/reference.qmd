@@ -67,6 +67,9 @@ A code block can say when each annotation appears, rather than taking them in or
 
 : Attributes accepted on a code block. {.striped .hover tbl-colwidths="[40,60]"}
 
+The schema check reads these attributes on every code block and reports a value that is not a comma-separated list of numbers.
+The check runs only when the document lists `codefrag` under `filters`, as the [home page](index.qmd#quick-start) shows.
+
 The first value of `code-line-fragment-indices` belongs to the original code block, which is the state the slide opens in, highlighted or not.
 That state needs no press, so the value is read and then ignored, and the values after it are taken by the highlight steps in order.
 
