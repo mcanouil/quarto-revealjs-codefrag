@@ -78,15 +78,10 @@ try {
   // codefrag batches tooltip updates per animation frame, so wait for each step.
   for (let step = 1; step <= 3; step++) {
     await callbackPage.evaluate(() => Reveal.next());
-    try {
-      await callbackPage.waitForFunction(
-        (count) => window.codefragShownLog.length >= count,
-        { timeout: 5_000 },
-        step
-      );
-    } catch {
-      // The comparison below reports what the callback received.
-    }
+    const ran = await callbackPage
+      .waitForFunction((count) => window.codefragShownLog.length >= count, { timeout: 5_000 }, step)
+      .then(() => true, () => false);
+    if (!ran) break;
   }
   const shown = await callbackPage.evaluate(() => window.codefragShownLog);
   if (shown.join(",") !== "1,2,3") {

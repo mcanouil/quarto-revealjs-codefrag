@@ -128,7 +128,8 @@ window.RevealJsCodefrag = function () {
    */
   function getOnAnnotationShown(config) {
     const value = getCodefragOptions(config)["on-annotation-shown"];
-    return typeof value === "string" && value.trim() !== "" ? value.trim() : null;
+    const name = typeof value === "string" ? value.trim() : "";
+    return name || null;
   }
 
   let onAnnotationShownName = null;
