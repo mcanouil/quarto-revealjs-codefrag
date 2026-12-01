@@ -127,7 +127,7 @@ The paragraph below was given index one, and the two highlights were given two a
 Set up the two panels.
 :::
 
-```{.r code-line-numbers="|2|3" code-line-fragment-indices="0,2,4"}
+```{.r code-line-numbers="|2|3" code-line-fragment-indices="2,4"}
 par(mfrow = c(1, 2))
 plot(cars)
 plot(cars, col = "red")

@@ -163,17 +163,15 @@ The deck has a slide named "Choosing when each annotation appears" that steps th
 
 ## Choosing when each highlight step appears
 
-`code-line-fragment-indices` does the same for the highlight steps of a block that carries `code-line-numbers`.
-The first value in the list belongs to the original code block, which is the state the slide opens in, highlighted or not.
-That value is read and then ignored, because a state that needs no press cannot be given a step.
-The values after it are taken by the highlight steps in order.
+The Quarto attribute `code-line-fragment-indices` does the same for the highlight steps of a block that carries `code-line-numbers`.
+It takes one value for each highlight step after the first, because the first step is the code block itself and shows when the slide opens.
 
 ````markdown
 ::: {.fragment fragment-index=1}
 Set up the two panels.
 :::
 
-```{.r code-line-numbers="|2|3" code-line-fragment-indices="0,2,4"}
+```{.r code-line-numbers="|2|3" code-line-fragment-indices="2,4"}
 par(mfrow = c(1, 2))
 plot(cars)
 plot(cars, col = "red")
@@ -268,17 +266,6 @@ plot <- ggplot(data) # <3>
 ```
 
 The plugin counts the annotation anchors in the block, so the number it reports is the number of anchors it found.
-
-`code-line-fragment-indices` on a block with no `code-line-numbers`:
-
-````markdown
-```{.r code-line-fragment-indices="0,2,4"}
-```
-````
-
-```text
-[codefrag] code-line-fragment-indices specified but no line-highlight clones found. Is code-line-numbers missing?
-```
 
 A line range wider than ten thousand lines, or one that ends before it starts:
 

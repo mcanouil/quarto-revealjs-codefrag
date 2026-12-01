@@ -29,13 +29,6 @@
  * mtcars |>                 # <2>
  *   filter(mpg > 20)        # <3>
  * ```
- *
- * Custom line-highlight fragment indices:
- * ```{.r code-line-numbers="|2|3" code-line-fragment-indices="1,2,4"}
- * line1
- * line2
- * line3
- * ```
  */
 
 window.RevealJsCodefrag = function () {
@@ -498,63 +491,6 @@ window.RevealJsCodefrag = function () {
   }
 
   /**
-   * Reassign fragment indices on line-highlight clones when the code block
-   * specifies `code-line-fragment-indices`.
-   *
-   * `indices[0]` corresponds to step 0 (the original `<code>`, not a
-   * fragment clone) and is skipped.  `indices[i+1]` maps to the i-th
-   * clone.  Must run during plugin init (after QuartoLineHighlight has
-   * created clones but before Reveal.js sortAll normalises indices) so
-   * that custom indices participate in the same normalisation pass as
-   * other explicit fragment indices on the slide.
-   */
-  function applyLineHighlightIndices() {
-    const codeBlocks = document.querySelectorAll(
-      ".reveal .slides div.sourceCode[data-code-line-fragment-indices]"
-    );
-
-    for (const sourceCodeDiv of codeBlocks) {
-      const parsed = parseFragmentIndices(
-        sourceCodeDiv.getAttribute("data-code-line-fragment-indices")
-      );
-      warnInvalidFragmentIndices(
-        "code-line-fragment-indices",
-        parsed.invalid,
-        sourceCodeDiv
-      );
-      const indices = parsed.indices;
-      if (indices.length === 0) continue;
-
-      const pre = sourceCodeDiv.querySelector("pre");
-      if (!pre) continue;
-
-      const clones = pre.querySelectorAll(SEL_HIGHLIGHT_FRAGMENT);
-      if (clones.length === 0) {
-        console.warn(
-          "[codefrag] code-line-fragment-indices specified but no line-highlight clones found. Is code-line-numbers missing?",
-          sourceCodeDiv
-        );
-        continue;
-      }
-
-      const expectedCount = clones.length + 1;
-      if (indices.length !== expectedCount) {
-        console.warn(
-          `[codefrag] Code block has ${expectedCount} highlight steps but ${indices.length} line fragment indices specified.`,
-          sourceCodeDiv
-        );
-      }
-
-      for (const [i, clone] of clones.entries()) {
-        const idx = indices[i + 1];
-        if (idx != null) {
-          clone.setAttribute("data-fragment-index", idx);
-        }
-      }
-    }
-  }
-
-  /**
    * Phase 2: Create annotation fragments for line-highlight code blocks.
    * Must run on ready (after Reveal.js sortAll has assigned final
    * fragment indices to highlight steps).
@@ -982,7 +918,6 @@ window.RevealJsCodefrag = function () {
 
       // Phase 1: before Reveal.js sortAll() for correct DOM-order indexing.
       createAnnotationFragments();
-      applyLineHighlightIndices();
 
       // Phase 2: after sortAll() has assigned final highlight indices.
       deck.on("ready", setupLineHighlightAnnotations);

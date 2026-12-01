@@ -3,6 +3,7 @@
 ## Unreleased
 
 - fix: An annotation tooltip on a highlight step now sits next to the marker that the reader sees, on the slide and in the PDF export. Before, it followed the marker in the unscrolled code, so it drifted down the slide and could leave it.
+- refactor: Require Quarto 1.12.1 or later and leave `code-line-fragment-indices` to Quarto. The attribute now takes one value for each highlight step after the first, so remove the leading step-0 value from existing decks.
 
 ## 1.2.2 (2026-11-28)
 

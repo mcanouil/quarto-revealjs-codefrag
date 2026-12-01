@@ -63,15 +63,16 @@ A code block can say when each annotation appears, rather than taking them in or
 | Attribute | Description |
 | --- | --- |
 | `code-annotation-fragment-indices` | Comma-separated fragment indices, one per annotation, in annotation order: `"2,4,6"`. |
-| `code-line-fragment-indices` | Comma-separated indices for each line-highlight step, counting the original code as step 0: `"0,2,4,6"`. Needs `code-line-numbers`. |
 
 : Attributes accepted on a code block. {.striped .hover tbl-colwidths="[40,60]"}
 
-The first value of `code-line-fragment-indices` belongs to the original code block, which is the state the slide opens in, highlighted or not.
-That state needs no press, so the value is read and then ignored, and the values after it are taken by the highlight steps in order.
+To set when each highlight step appears, use the Quarto attribute `code-line-fragment-indices` on a block that has a stepped `code-line-numbers`.
+It takes one value for each highlight step after the first: `"2,4,6"`.
+Quarto checks the list when it renders the deck, and ignores the list with a warning if it is not valid.
+The plugin pairs the annotations with the highlight steps after Quarto sets these indices.
 
 A token that is not a number writes a console warning and leaves that slot without an index, rather than failing the slide.
-A list whose length does not match the number of annotations, or of highlight steps, also writes a console warning, and the slots with no value of their own are left without an index.
+A list whose length does not match the number of annotations also writes a console warning, and the slots with no value of their own are left without an index.
 
 RevealJS then sorts the fragments on the slide and renumbers them from zero, so the numbers you write set an order and not a position.
 A fragment with no index is placed after every fragment that has one, so a slot left without an index moves to the end rather than staying where it was written.
