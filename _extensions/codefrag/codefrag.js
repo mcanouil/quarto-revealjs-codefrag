@@ -20,7 +20,7 @@
  *   codefrag:
  *     enabled: true            # default
  *     patch-tooltip-overflow: true  # default; set false to keep Quarto's appendTo
- *     on-annotation-shown: function (info) { ... }
+ *     on-annotation-shown: myHandler  # name of a global function, window.myHandler
  * ```
  *
  * Custom annotation fragment indices:
@@ -116,14 +116,17 @@ window.RevealJsCodefrag = function () {
 
   /**
    * @param {Object} config
-   * @returns {Function|null} User callback invoked after an annotation shows.
+   * @returns {string|null} Name of the global function to run after an
+   *   annotation shows.
    */
   function getOnAnnotationShown(config) {
     const value = getCodefragOptions(config)["on-annotation-shown"];
-    return typeof value === "function" ? value : null;
+    const name = typeof value === "string" ? value.trim() : "";
+    return name || null;
   }
 
-  let onAnnotationShownCallback = null;
+  let onAnnotationShownName = null;
+  let warnedMissingCallback = false;
   let patchTooltipOverflow = true;
 
   /**
@@ -158,16 +161,28 @@ window.RevealJsCodefrag = function () {
   }
 
   /**
-   * Run the user-supplied onAnnotationShown callback, swallowing any
+   * Run the global function named by `on-annotation-shown`, swallowing any
    * exception with a console.error so a faulty hook cannot break navigation.
+   * The name is looked up on each call, so a script that loads after the
+   * plugin can still define the function.
    *
    * @param {Element} anchor
    * @param {Element|null} slide
    */
   function fireAnnotationShown(anchor, slide) {
-    if (!onAnnotationShownCallback) return;
+    if (!onAnnotationShownName) return;
+    const callback = window[onAnnotationShownName];
+    if (typeof callback !== "function") {
+      if (!warnedMissingCallback) {
+        warnedMissingCallback = true;
+        console.warn(
+          `[codefrag] on-annotation-shown names "${onAnnotationShownName}", but window.${onAnnotationShownName} is not a function. Define it in a script, for example through include-in-header.`
+        );
+      }
+      return;
+    }
     try {
-      onAnnotationShownCallback({
+      callback({
         anchor,
         slide,
         targetCell: anchor.dataset.targetCell,
@@ -858,6 +873,7 @@ window.RevealJsCodefrag = function () {
       if (steps.length === 0) continue;
 
       const pageElement = slide.closest(".pdf-page") || slide;
+      const template = pageElement.cloneNode(true);
 
       // Show annotation 0 on the original page.
       setFragmentState(pageElement, steps[0].index, steps[0].index);
@@ -870,7 +886,7 @@ window.RevealJsCodefrag = function () {
       // Clone for each remaining annotation step.
       let insertAfter = pageElement;
       for (let i = 1; i < steps.length; i++) {
-        const clone = pageElement.cloneNode(true);
+        const clone = template.cloneNode(true);
         setFragmentState(clone, steps[i].index, steps[i].index);
         // findShownAnchor reads the layout, which a detached clone does not have.
         insertAfter.parentNode.insertBefore(clone, insertAfter.nextSibling);
@@ -908,7 +924,7 @@ window.RevealJsCodefrag = function () {
     init: function (deck) {
       const config = deck.getConfig();
       patchTooltipOverflow = getPatchTooltipOverflow(config);
-      onAnnotationShownCallback = getOnAnnotationShown(config);
+      onAnnotationShownName = getOnAnnotationShown(config);
 
       if (patchTooltipOverflow) deck.on("ready", patchAnnotationTooltips);
 

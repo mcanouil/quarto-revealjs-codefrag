@@ -375,51 +375,37 @@ The deck has a slide named "Annotations in a column layout" that shows it.
 
 ## Reacting to an annotation
 
-The plugin offers `on-annotation-shown` for this, and that option cannot be reached from a document.
-See the [Reference](reference.qmd#options) for why.
+Set `on-annotation-shown` to the name of a global JavaScript function.
+The plugin runs `window.<name>` each time it shows an annotation tooltip.
 
-Listen for the RevealJS `fragmentshown` event instead.
-The plugin gives each annotation fragment the class `code-annotation-fragment`, and the `data-target-cell` and `data-target-annotation` attributes that name the annotation.
-
-Write the listener in a file beside the deck:
+Write the function in a file beside the deck:
 
 ```html
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    Reveal.on("fragmentshown", function (event) {
-      const shown = event.fragments ?? [event.fragment];
-      for (const fragment of shown) {
-        if (!fragment.classList.contains("code-annotation-fragment")) continue;
-        console.log(
-          "annotation shown",
-          fragment.dataset.targetCell,
-          fragment.dataset.targetAnnotation
-        );
-      }
-    });
-  });
+  window.logAnnotation = function (info) {
+    console.log("annotation shown", info.targetCell, info.targetAnnotation);
+  };
 </script>
 ```
 
-Then include it:
+Then include the file and name the function:
 
 ```yaml
 format:
   revealjs:
     code-annotations: select
-    include-after-body: _includes/annotation-hook.html
+    include-in-header: _includes/annotation-hook.html
 revealjs-plugins:
   - codefrag
+extensions:
+  codefrag:
+    on-annotation-shown: logAnnotation
 ```
 
 The leading underscore on the directory keeps Quarto from treating the file as a page of its own.
 
-One press fires one event, which carries every fragment it revealed in `event.fragments`.
-An annotation that shares its index with a highlight clone or with a wrapping `.fragment` div is not the first of them, so read the list rather than `event.fragment` alone.
-
-`fragmentshown` fires each time an annotation is revealed by a forward press.
-Going backwards fires `fragmenthidden` instead, so listen for that as well when you need both directions.
-Neither fires for an annotation that opens with the slide, because the plugin gives that annotation no fragment.
+The function runs each time a tooltip shows, when you go forwards or backwards, for an annotation that opens with the slide, and on each page of the PDF export.
+If no global function has that name, the plugin writes one console warning and does nothing else.
 
 ## Printing
 
@@ -454,9 +440,10 @@ extensions:
     patch-tooltip-overflow: true
 ```
 
-The block is accepted by the schema check, and the plugin never sees it.
-The [Reference](reference.qmd#options) says what each option would do and why none of them arrives.
-Everything else on this page works as written.
+Set `enabled: false` to stop the plugin from turning the annotations into fragments.
+The tooltip overflow fix still applies, unless you also set `patch-tooltip-overflow: false`.
+Set `patch-tooltip-overflow: false` to keep the tooltip container that Quarto picks.
+The [Reference](reference.qmd#options) describes each option.
 
 ## Source
 

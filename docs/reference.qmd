@@ -30,13 +30,14 @@ extensions:
   codefrag:
     enabled: true
     patch-tooltip-overflow: true
+    on-annotation-shown: logAnnotation
 ```
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `enabled` | `true` | Whether annotations are turned into fragments. Anything other than a boolean is read as `true`. |
+| `enabled` | `true` | Whether annotations are turned into fragments. Anything other than a boolean is read as `true`. The overflow fix does not depend on it. |
 | `patch-tooltip-overflow` | `true` | Move the tooltip up to the slide when an ancestor between the anchor and the slide clips overflow. Anything other than a boolean is read as `true`. |
-| `on-annotation-shown` | none | A JavaScript function run after a tooltip is shown. Anything that is not a function is ignored. |
+| `on-annotation-shown` | none | The name of a global JavaScript function, `window.<name>`, run each time a tooltip shows. |
 
 : Options under `extensions.codefrag`. {.striped .hover tbl-colwidths="[26,10,64]"}
 
@@ -44,17 +45,9 @@ extensions:
 On a highlight step, `anchor` and `tippy` are those of the marker that the reader sees, in the visible highlight copy.
 When no visible copy shows the line, they are those of the marker in the original code.
 
-::: {.callout-important}
-
-## The options block is not wired up yet
-
-The plugin reads these three from the RevealJS deck configuration.
-Quarto copies a metadata key into that configuration only when the plugin entry in `_extension.yml` names the key in a `config:` block.
-The `codefrag` entry has no `config:` block, so nothing written under `extensions.codefrag` reaches the plugin and all three keep their defaults.
-The schema check still reads the block and still reports a key or a value it does not accept.
-The per-block attributes below are unaffected and work as documented.
-
-:::
+Define the function in a script, for example through `include-in-header`.
+The plugin looks the name up each time a tooltip shows, so the script can load before or after the plugin.
+If no global function has that name, the plugin writes one console warning and does nothing else.
 
 ## Per-block fragment indices
 
@@ -116,4 +109,3 @@ A marker grows slightly on hover, which marks it as something to select.
 - Needs a tooltip to show, which Quarto builds under `code-annotations: select` and under `code-annotations: hover`.
   Under `code-annotations: below` the annotations still become fragments and no tooltip appears, because Quarto puts the notes in a list instead.
   Under `code-annotations: false` there are no markers and the plugin does nothing.
-- The three options are not reachable from YAML, as the callout above says.

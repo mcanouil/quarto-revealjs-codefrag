@@ -1,0 +1,24 @@
+---
+title: "Codefrag Options: Missing Callback"
+format:
+  revealjs:
+    output-file: options-missing-callback
+    code-annotations: select
+revealjs-plugins:
+  - codefrag
+extensions:
+  codefrag:
+    on-annotation-shown: undefinedHandler
+---
+
+## Annotated code
+
+```{.r}
+library(dplyr)            # <1>
+mtcars |>                 # <2>
+  filter(mpg > 20)        # <3>
+```
+
+1. Load dplyr.
+2. Pipe mtcars.
+3. Filter rows.

@@ -182,25 +182,44 @@ try {
     if (problem) failures.push(`${test.slide} step ${test.steps}: ${problem}`);
     await page.close();
   }
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1050, height: 700 });
-  await page.goto(`file://${PDF_HTML}?print-pdf`, { waitUntil: "networkidle0" });
-  try {
-    await page.waitForFunction(
-      () => document.querySelectorAll("[data-tippy-root]").length >= 2,
-      { timeout: 10_000 }
-    );
-  } catch {
-    // The count check below reports how many tooltips appeared.
-  }
-  const tips = await page.evaluate(measurePdfPages);
-  if (tips.length < 2) failures.push(`print mode: ${tips.length} tooltip(s), expected 2`);
-  for (const tip of tips) {
-    if (tip.error) {
-      failures.push(`print mode page ${tip.page}: "${tip.note}" has ${tip.error}`);
-    } else if (tip.gap > MAX_GAP_PX) {
-      failures.push(`print mode page ${tip.page}: "${tip.note}" is ${tip.gap}px from its marker`);
+  // tooltip-pdf.qmd sets pdf-separate-fragments: true. failing-bugs.qmd keeps
+  // the default, false, so codefrag copies each page for each annotation step.
+  for (const { html, label, minTips } of [
+    { html: PDF_HTML, label: "print mode", minTips: 2 },
+    { html: TARGET_HTML, label: "default print mode", minTips: 1 },
+  ]) {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1050, height: 700 });
+    await page.goto(`file://${html}?print-pdf`, { waitUntil: "networkidle0" });
+    try {
+      await page.waitForFunction(
+        (count) => document.querySelectorAll("[data-tippy-root]").length >= count,
+        { timeout: 10_000 },
+        minTips
+      );
+    } catch {
+      // The count check below reports how many tooltips appeared.
     }
+    const tips = await page.evaluate(measurePdfPages);
+    if (tips.length < minTips) {
+      failures.push(`${label}: ${tips.length} tooltip(s), expected at least ${minTips}`);
+    }
+    const notesByPage = Map.groupBy(tips, (tip) => tip.page);
+    for (const [index, notes] of notesByPage) {
+      if (notes.length > 1) {
+        failures.push(
+          `${label} page ${index}: ${notes.length} tooltips (${notes.map((tip) => tip.note).join(" | ")})`
+        );
+      }
+    }
+    for (const tip of tips) {
+      if (tip.error) {
+        failures.push(`${label} page ${tip.page}: "${tip.note}" has ${tip.error}`);
+      } else if (tip.gap > MAX_GAP_PX) {
+        failures.push(`${label} page ${tip.page}: "${tip.note}" is ${tip.gap}px from its marker`);
+      }
+    }
+    await page.close();
   }
 } finally {
   await browser.close();
