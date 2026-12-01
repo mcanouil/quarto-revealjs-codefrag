@@ -49,6 +49,18 @@ quarto render tests
 node tests/check-tooltip-position.mjs
 ```
 
+## `check-options.mjs`
+
+Loads `options-disabled.html`, rendered from a deck that sets `enabled: false` and `patch-tooltip-overflow: false` under `extensions.codefrag`.
+It makes sure that both values reach the RevealJS deck configuration, and that the plugin adds no annotation fragment.
+
+Render the fixture first, then run the check from the project root:
+
+```bash
+quarto render tests
+node tests/check-options.mjs
+```
+
 ## `check-no-errors.mjs`
 
 Loads `../index.html`, walks every fragment forward then backward, and asserts no `console.error` was emitted.

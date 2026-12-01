@@ -46,13 +46,11 @@ When no visible copy shows the line, they are those of the marker in the origina
 
 ::: {.callout-important}
 
-## The options block is not wired up yet
+## A document cannot set `on-annotation-shown`
 
-The plugin reads these three from the RevealJS deck configuration.
-Quarto copies a metadata key into that configuration only when the plugin entry in `_extension.yml` names the key in a `config:` block.
-The `codefrag` entry has no `config:` block, so nothing written under `extensions.codefrag` reaches the plugin and all three keep their defaults.
-The schema check still reads the block and still reports a key or a value it does not accept.
-The per-block attributes below are unaffected and work as documented.
+Quarto copies the `extensions.codefrag` block into the RevealJS deck configuration, and the plugin reads all three options from there.
+YAML has no function type, so a value written for `on-annotation-shown` arrives as a string, and the plugin ignores it.
+`enabled` and `patch-tooltip-overflow` work as the table says.
 
 :::
 

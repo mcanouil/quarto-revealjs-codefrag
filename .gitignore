@@ -7,6 +7,8 @@ tests/failing-bugs.html
 tests/failing-bugs_files/
 tests/tooltip-pdf.html
 tests/tooltip-pdf_files/
+tests/options-disabled.html
+tests/options-disabled_files/
 index.html
 screenshots/
 /.quarto/

@@ -460,9 +460,9 @@ extensions:
     patch-tooltip-overflow: true
 ```
 
-The block is accepted by the schema check, and the plugin never sees it.
-The [Reference](reference.qmd#options) says what each option would do and why none of them arrives.
-Everything else on this page works as written.
+Set `enabled: false` to keep the annotations as Quarto makes them, with no fragments.
+Set `patch-tooltip-overflow: false` to keep the tooltip container that Quarto picks.
+The [Reference](reference.qmd#options) describes each option.
 
 ## Source
 

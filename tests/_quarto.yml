@@ -8,3 +8,4 @@ project:
   render:
     - failing-bugs.qmd
     - tooltip-pdf.qmd
+    - options-disabled.qmd

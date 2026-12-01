@@ -11,3 +11,6 @@ contributes:
         - codefrag.js
       stylesheet:
         - codefrag.css
+      config:
+        extensions:
+          codefrag: {}

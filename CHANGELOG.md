@@ -3,6 +3,7 @@
 ## Unreleased
 
 - fix: An annotation tooltip on a highlight step now sits next to the marker that the reader sees, on the slide and in the PDF export. Before, it followed the marker in the unscrolled code, so it drifted down the slide and could leave it.
+- fix: The `extensions.codefrag` options now reach the plugin, so `enabled` and `patch-tooltip-overflow` take effect. Before, the plugin always used the defaults.
 
 ## 1.2.2 (2026-11-28)
 
