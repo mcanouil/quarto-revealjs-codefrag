@@ -20,7 +20,7 @@ options:
     description: "Move annotation tooltips to a non-clipping ancestor (typically the enclosing slide section) so they escape inner `overflow: hidden` containers. Set to `false` to keep Quarto's default `appendTo` target."
   on-annotation-shown:
     type: string
-    description: "Optional JavaScript callback invoked when an annotation tooltip is shown. Receives `{ anchor, slide, targetCell, targetAnnotation, tippy }`. Configured in HTML (e.g. via `format.revealjs.include-in-header`) because YAML cannot serialise functions."
+    description: "JavaScript callback run after an annotation tooltip is shown. YAML cannot express a function, so a value set here arrives as a string and the plugin ignores it."
 
 attributes:
   code-block:

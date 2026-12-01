@@ -386,19 +386,8 @@ extensions:
 
 ## `on-annotation-shown` Hook
 
-Register a JavaScript callback to react to annotation reveals (analytics, voiceover, custom UI):
-
-```html
-<script>
-  window.revealConfig = window.revealConfig || {};
-  window.revealConfig.extensions = window.revealConfig.extensions || {};
-  window.revealConfig.extensions.codefrag = {
-    "on-annotation-shown": function (info) {
-      console.log("Annotation shown:", info.targetCell, info.targetAnnotation);
-    },
-  };
-</script>
-```
+A document cannot set this callback: YAML has no function type, so the plugin ignores the value.
+To react to an annotation, listen for the RevealJS `fragmentshown` event and check for the `code-annotation-fragment` class.
 
 ## Features {.smaller}
 

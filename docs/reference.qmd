@@ -109,4 +109,4 @@ A marker grows slightly on hover, which marks it as something to select.
 - Needs a tooltip to show, which Quarto builds under `code-annotations: select` and under `code-annotations: hover`.
   Under `code-annotations: below` the annotations still become fragments and no tooltip appears, because Quarto puts the notes in a list instead.
   Under `code-annotations: false` there are no markers and the plugin does nothing.
-- The three options are not reachable from YAML, as the callout above says.
+- `on-annotation-shown` cannot be set from a document, as the callout above says.
