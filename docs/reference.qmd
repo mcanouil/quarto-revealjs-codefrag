@@ -19,7 +19,7 @@ filters:
 `code-annotations: select` is Quarto's own option, and is what makes the annotations interactive in the first place.
 
 The `filters:` entry is optional and changes nothing in the deck.
-It runs a check that reads the `extensions.codefrag` block and reports a key or a value the extension does not accept.
+It runs a check that reads the `extensions.codefrag` block and the attributes of each code block, and reports a key or a value the extension does not accept.
 Quarto expands a contributed filter only from a `filters:` entry, so `revealjs-plugins:` on its own leaves the check out.
 The check reports and never stops a render.
 
@@ -67,7 +67,7 @@ A code block can say when each annotation appears, rather than taking them in or
 
 : Attributes accepted on a code block. {.striped .hover tbl-colwidths="[40,60]"}
 
-The schema check reads these attributes on every code block and reports a value that is not a comma-separated list of numbers.
+The schema check reads these attributes on every code block and reports a value that is not a list of numbers separated by commas.
 The check runs only when the document lists `codefrag` under `filters`, as the [home page](index.qmd#quick-start) shows.
 
 The first value of `code-line-fragment-indices` belongs to the original code block, which is the state the slide opens in, highlighted or not.
