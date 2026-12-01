@@ -47,6 +47,16 @@ Then annotate code as you would anywhere in Quarto.
 
 `code-annotations: select` is what makes the annotations interactive; the plugin turns them into fragments from there.
 
+The schema check is opt-in.
+To have the document options and the code block attributes checked while the document is built, list the extension as a filter as well:
+
+```yaml
+filters:
+  - codefrag
+revealjs-plugins:
+  - codefrag
+```
+
 ## Try it
 
 The [preview deck](preview.html) is built by this site: press the arrow keys and each annotation arrives in turn.

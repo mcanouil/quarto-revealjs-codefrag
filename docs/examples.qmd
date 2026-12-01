@@ -327,6 +327,13 @@ The render prints both and finishes:
 (E) [codefrag] enabled: must be of type "boolean", got "string".
 ```
 
+The same check reads the attributes of each code block.
+A block with `code-annotation-fragment-indices="2,abc"` is reported too:
+
+```text
+(W) [codefrag] CodeBlock.code-annotation-fragment-indices: does not match required pattern: ^[0-9, ]+$.
+```
+
 The deck is written either way.
 See the [Reference](reference.qmd#enabling-the-plugin) for why the `filters:` entry is separate.
 
