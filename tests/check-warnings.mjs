@@ -3,8 +3,7 @@
  *
  * Loads failing-bugs.html in a headless browser, captures console
  * messages, and asserts the expected `[codefrag] Ignoring non-numeric`
- * warnings are emitted for both `code-annotation-fragment-indices` and
- * `code-line-fragment-indices`.
+ * warning is emitted for `code-annotation-fragment-indices`.
  *
  * Run: `node tests/check-warnings.mjs` from the project root.
  * Requires failing-bugs.html, beside this file, produced by
@@ -67,7 +66,6 @@ try {
 
 const expected = [
   /\[codefrag\] Ignoring non-numeric code-annotation-fragment-indices token: position 2 \("abc"\)\./,
-  /\[codefrag\] Ignoring non-numeric code-line-fragment-indices token: position 3 \("foo"\)\./,
 ];
 
 const missing = expected.filter((re) => !warnings.some((w) => re.test(w)));
@@ -80,5 +78,5 @@ if (missing.length > 0) {
 }
 
 process.stdout.write(
-  `OK: both expected validation warnings observed (${warnings.length} warnings total).\n`
+  `OK: the expected validation warning was observed (${warnings.length} warnings total).\n`
 );

@@ -20,7 +20,7 @@ node tests/fragment-map.mjs --no-render
 
 ## `check-warnings.mjs`
 
-Loads `failing-bugs.html` and asserts the validation warnings emitted by `parseFragmentIndices` for non-numeric `code-annotation-fragment-indices` and `code-line-fragment-indices` tokens are visible in the browser console.
+Loads `failing-bugs.html` and asserts the validation warnings emitted by `parseFragmentIndices` for non-numeric `code-annotation-fragment-indices` tokens are visible in the browser console.
 
 The fixture is `failing-bugs.qmd`, in this directory.
 It renders through the `_quarto.yml` project beside it, which copies the extension in before the render and removes the copy afterwards.

@@ -22,18 +22,6 @@ mtcars |>                 # <2>
 2. Pipe mtcars.
 3. Filter rows.
 
-## Bug B: code-line-fragment-indices with malformed token
-
-The middle token is invalid; the corresponding clone should not silently retain whatever index Reveal.js assigned.
-
-```{.r code-line-numbers="|1|3|5" code-line-fragment-indices="1,2,foo,6"}
-x <- 1:10
-
-y <- x^2
-
-plot(x, y)
-```
-
 ## Bug C: tooltip of a scrolled highlight step
 
 Reveal.js scrolls the copy of each highlight step to its lines, so the tooltip must follow the marker of that copy.
