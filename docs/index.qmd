@@ -6,24 +6,45 @@ authors:
   - name: "Mickaël CANOUIL, _Ph.D._"
     orcid: "0000-0002-3396-4549"
     url: "https://mickael.canouil.fr"
+page-layout: full
+title-block-style: none
+toc: false
+anchor-sections: false
 ---
 
-Quarto's code annotations are a good way to explain a block line by line.
-On a slide they all arrive at once, so the audience reads the last note while the speaker is still on the first.
+::: {.atelier-landing}
 
-`codefrag` makes each annotation a fragment.
-The arrow keys step through them, the tooltip appears as each is revealed, and an annotation can share a step with the highlight that covers its lines.
+::: {.atelier-hero .centred}
 
-## Installation
+::: {.atelier-hero-text}
 
-```bash
+[Quarto filter and Reveal.js plugin]{.atelier-eyebrow}
+
+# RevealJS Codefrag
+
+[Code annotations, one arrow press at a time.]{.atelier-lead}
+
+::: {.atelier-actions}
+
+[Get started](#quick-start){.btn .btn-primary .btn-lg}
+[See the examples](examples.qmd){.btn .btn-outline-primary .btn-lg}
+
+:::
+
+::: {.panel-tabset}
+
+## Terminal
+
+```{.bash filename="Terminal"}
 quarto add {{< var extension.reference >}}
 ```
 
 This will install the extension under the `_extensions` subdirectory.
 If you are using version control, you will want to check in this directory.
 
-Or install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wizard):
+## Quarto Wizard
+
+Install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wizard):
 
 ::: {.btn-group role="group" aria-label="Quarto Wizard installer options"}
 
@@ -32,6 +53,20 @@ Or install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto
 [VSCodium](vscodium://mcanouil.quarto-wizard/install?repo={{< var extension.wizard-reference >}}){.btn .btn-outline-primary title="Install {{< var extension.reference >}} in VSCodium using the Quarto Wizard extension."}
 
 :::
+
+:::
+
+:::
+
+:::
+
+:::
+
+Quarto's code annotations are a good way to explain a block line by line.
+On a slide they all arrive at once, so the audience reads the last note while the speaker is still on the first.
+
+`codefrag` makes each annotation a fragment.
+The arrow keys step through them, the tooltip appears as each is revealed, and an annotation can share a step with the highlight that covers its lines.
 
 ## Quick start
 
