@@ -39,6 +39,7 @@ Loads `failing-bugs.html`, steps through the "Bug C" and "Bug D" slides, and mak
 The tooltip must sit next to the marker in the visible highlight copy, or on the code block when the step scrolls the marker out of view.
 Reveal.js scrolls each highlight copy to its lines, so this marker can be far from the marker in the original code.
 The check then opens `tooltip-pdf.html` in print mode, with `pdf-separate-fragments: true`, and makes sure that the tooltip on each page sits next to its marker.
+Last, it opens `failing-bugs.html` in print mode, with the default `pdf-separate-fragments: false`, and makes sure that each page shows one tooltip at most, next to its marker.
 
 The fixtures are `failing-bugs.qmd` and `tooltip-pdf.qmd`, in this directory.
 
