@@ -6,9 +6,8 @@ format:
     code-annotations: select
 revealjs-plugins:
   - codefrag
-extensions:
-  codefrag:
-    on-annotation-shown: undefinedHandler
+revealjs-codefrag:
+  on-annotation-shown: undefinedHandler
 ---
 
 ## Annotated code

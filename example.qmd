@@ -369,9 +369,8 @@ Left column is a regular code block; tooltips render in this slide without leavi
 Disable fragment navigation while keeping tooltips:
 
 ```yaml
-extensions:
-  codefrag:
-    enabled: false
+revealjs-codefrag:
+  enabled: false
 ```
 
 ## Disabling the Tooltip Overflow Patch
@@ -379,9 +378,8 @@ extensions:
 Keep Quarto's default tooltip container by opting out of the appendTo patch:
 
 ```yaml
-extensions:
-  codefrag:
-    patch-tooltip-overflow: false
+revealjs-codefrag:
+  patch-tooltip-overflow: false
 ```
 
 ## `on-annotation-shown` Hook
@@ -389,9 +387,8 @@ extensions:
 Name a global function to run each time an annotation tooltip shows:
 
 ```yaml
-extensions:
-  codefrag:
-    on-annotation-shown: logAnnotation
+revealjs-codefrag:
+  on-annotation-shown: logAnnotation
 ```
 
 Define the function in a script, for example through `include-in-header`:

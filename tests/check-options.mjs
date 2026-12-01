@@ -1,10 +1,12 @@
 /**
- * Regression test for the `extensions.codefrag` options block.
+ * Regression test for the `revealjs-codefrag` options block.
  *
  * Loads options-disabled.html, rendered from a deck that sets
  * `enabled: false` and `patch-tooltip-overflow: false`, and asserts that the
  * options reach the Reveal.js configuration and that codefrag adds no
  * annotation fragment.
+ * The same deck sets options for another extension under `extensions`, and
+ * the test asserts that they stay out of the rendered page.
  * Then loads options-callback.html, rendered from a deck that names a global
  * function in `on-annotation-shown`, steps to each annotation, and asserts
  * that the function runs for each one.
@@ -21,7 +23,7 @@
  * rules as fragment-map.mjs.
  */
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -63,17 +65,25 @@ const puppeteer = await loadPuppeteer();
 const browser = await puppeteer.launch({ headless: "new" });
 const failures = [];
 try {
+  if (readFileSync(TARGET_HTML, "utf8").includes("codefrag-leak-marker")) {
+    failures.push("the options of another extension, under `extensions`, are in the rendered page");
+  }
+
   const page = await browser.newPage();
   await page.goto(`file://${TARGET_HTML}`, { waitUntil: "networkidle0" });
   await page.waitForFunction(() => typeof Reveal !== "undefined" && Reveal.isReady());
   const state = await page.evaluate(() => ({
-    options: Reveal.getConfig().extensions?.codefrag ?? null,
+    options: Reveal.getConfig().revealjsCodefrag ?? null,
+    hasExtensions: "extensions" in Reveal.getConfig(),
     fragments: document.querySelectorAll(".code-annotation-fragment").length,
   }));
   for (const key of ["enabled", "patch-tooltip-overflow"]) {
     if (state.options?.[key] !== false) {
       failures.push(`${key} is ${JSON.stringify(state.options?.[key])} in the Reveal.js configuration, expected false`);
     }
+  }
+  if (state.hasExtensions) {
+    failures.push("the Reveal.js configuration has an `extensions` key");
   }
   if (state.fragments !== 0) {
     failures.push(`${state.fragments} annotation fragment(s) on a deck with enabled: false`);
@@ -162,9 +172,9 @@ try {
 }
 
 if (failures.length > 0) {
-  process.stderr.write("FAIL: the extensions.codefrag options do not reach the plugin:\n");
+  process.stderr.write("FAIL: the revealjs-codefrag options do not reach the plugin:\n");
   for (const failure of failures) process.stderr.write(`  - ${failure}\n`);
   process.exit(1);
 }
 
-process.stdout.write("OK: the extensions.codefrag options reach the plugin.\n");
+process.stdout.write("OK: the revealjs-codefrag options reach the plugin.\n");
