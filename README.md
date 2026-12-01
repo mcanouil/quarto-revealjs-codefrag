@@ -13,6 +13,18 @@ quarto add mcanouil/quarto-revealjs-codefrag@1.2.2
 This will install the extension under the `_extensions` subdirectory.
 If you are using version control, you will want to check in this directory.
 
+## Schema check
+
+The check of the document options and the code block attributes is opt-in.
+List the extension as a filter next to the plugin to turn it on:
+
+```yaml
+filters:
+  - codefrag
+revealjs-plugins:
+  - codefrag
+```
+
 ## Documentation
 
 The full documentation lives at <https://m.canouil.dev/quarto-revealjs-codefrag/>: every option, the per-block fragment indices, the tooltip overflow fix, the callback, and a deck to step through.
