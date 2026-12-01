@@ -20,8 +20,8 @@
  *   codefrag:
  *     enabled: true            # default
  *     patch-tooltip-overflow: true  # default; set false to keep Quarto's appendTo
- *     on-annotation-shown: function (info) { ... }
  * ```
+ * `on-annotation-shown` must be a function, which YAML cannot express.
  *
  * Custom annotation fragment indices:
  * ```{.r code-annotation-fragment-indices="2,4,6"}

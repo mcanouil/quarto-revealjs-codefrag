@@ -56,13 +56,10 @@ try {
     options: Reveal.getConfig().extensions?.codefrag ?? null,
     fragments: document.querySelectorAll(".code-annotation-fragment").length,
   }));
-  if (state.options?.enabled !== false) {
-    failures.push(`enabled is ${JSON.stringify(state.options?.enabled)} in the Reveal.js configuration, expected false`);
-  }
-  if (state.options?.["patch-tooltip-overflow"] !== false) {
-    failures.push(
-      `patch-tooltip-overflow is ${JSON.stringify(state.options?.["patch-tooltip-overflow"])} in the Reveal.js configuration, expected false`
-    );
+  for (const key of ["enabled", "patch-tooltip-overflow"]) {
+    if (state.options?.[key] !== false) {
+      failures.push(`${key} is ${JSON.stringify(state.options?.[key])} in the Reveal.js configuration, expected false`);
+    }
   }
   if (state.fragments !== 0) {
     failures.push(`${state.fragments} annotation fragment(s) on a deck with enabled: false`);
