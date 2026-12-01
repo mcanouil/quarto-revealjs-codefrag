@@ -65,7 +65,7 @@ function measure() {
   const slide = Reveal.getCurrentSlide();
   const rect = (el) => {
     const box = el.getBoundingClientRect();
-    return { top: box.top, bottom: box.bottom };
+    return { top: box.top, bottom: box.bottom, left: box.left, right: box.right };
   };
   const tip = [...document.querySelectorAll("[data-tippy-root]")].find(
     (root) => getComputedStyle(root).visibility !== "hidden"
@@ -92,13 +92,19 @@ function measure() {
   };
 }
 
+// Distance between two boxes, 0 when they touch or overlap, so a tooltip
+// placed on any side of its marker passes.
+function boxGap(a, b) {
+  return Math.max(0, a.left - b.right, b.left - a.right, a.top - b.bottom, b.top - a.bottom);
+}
+
 function check(test, result) {
   if (result.error) return result.error;
   if (result.note !== test.note) return `tooltip shows "${result.note}"`;
   const { box, marker, code, slide } = result;
   if (box.top < slide.top || box.bottom > slide.bottom) return "tooltip leaves the slide";
   if (test.expect === "marker") {
-    const gap = Math.min(Math.abs(box.bottom - marker.top), Math.abs(box.top - marker.bottom));
+    const gap = boxGap(box, marker);
     if (gap > MAX_GAP_PX) return `tooltip is ${Math.round(gap)}px from its marker`;
   } else if (box.bottom < code.top || box.top > code.bottom) {
     return "tooltip is off the code block";
@@ -123,7 +129,13 @@ function measurePdfPages() {
       if (!marker) return { page: index, note, error: "no marker for its annotation" };
       const box = tip.firstElementChild.getBoundingClientRect();
       const mark = marker.getBoundingClientRect();
-      const gap = Math.min(Math.abs(box.bottom - mark.top), Math.abs(box.top - mark.bottom));
+      const gap = Math.max(
+        0,
+        box.left - mark.right,
+        mark.left - box.right,
+        box.top - mark.bottom,
+        mark.top - box.bottom
+      );
       return { page: index, note, gap: Math.round(gap) };
     });
   });
@@ -152,6 +164,19 @@ try {
     for (let i = 0; i < test.steps; i++) {
       await page.evaluate(() => Reveal.next());
       await page.waitForFunction(scrollSettled, { polling: 100 });
+    }
+    try {
+      await page.waitForFunction(
+        (note) =>
+          [...document.querySelectorAll("[data-tippy-root]")].some(
+            (root) =>
+              getComputedStyle(root).visibility !== "hidden" && root.textContent.trim() === note
+          ),
+        { timeout: 10_000 },
+        test.note
+      );
+    } catch {
+      // measure() and check() report the tooltip that shows, if any.
     }
     const problem = check(test, await page.evaluate(measure));
     if (problem) failures.push(`${test.slide} step ${test.steps}: ${problem}`);

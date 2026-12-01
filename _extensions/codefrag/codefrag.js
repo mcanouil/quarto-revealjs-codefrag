@@ -90,8 +90,8 @@ window.RevealJsCodefrag = function () {
     const candidates = [
       ...root.querySelectorAll(`${SEL_HIGHLIGHT_FRAGMENT}.visible ${selector}`),
     ].reverse();
-    const first = root.querySelector(selector);
-    if (first) candidates.push(first);
+    const original = root.querySelector(`code:not(.fragment) > ${selector}`);
+    if (original) candidates.push(original);
     return candidates.find(isInCodeWindow) ?? candidates[0] ?? null;
   }
 
@@ -938,14 +938,14 @@ window.RevealJsCodefrag = function () {
       for (let i = 1; i < steps.length; i++) {
         const clone = pageElement.cloneNode(true);
         setFragmentState(clone, steps[i].index, steps[i].index);
+        // findShownAnchor reads the layout, which a detached clone does not have.
+        insertAfter.parentNode.insertBefore(clone, insertAfter.nextSibling);
+        insertAfter = clone;
         showPdfAnnotation(
           clone,
           steps[i].targetCell,
           steps[i].targetAnnotation
         );
-
-        insertAfter.parentNode.insertBefore(clone, insertAfter.nextSibling);
-        insertAfter = clone;
       }
     }
   }
