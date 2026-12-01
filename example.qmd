@@ -256,7 +256,7 @@ mtcars |>                         # <2>
 
 ## Line Highlights with Custom Indices
 
-Use `code-line-fragment-indices` to control which fragment index each highlight step receives.
+Use Quarto's `code-line-fragment-indices` to control which fragment index each highlight step after the first receives.
 
 ::: {.fragment fragment-index=1}
 A two-panel layout is set up to compare plots side by side.

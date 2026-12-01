@@ -120,7 +120,7 @@ starwars |>                             # <2>
 
 ## Choosing when each highlight appears
 
-`code-line-fragment-indices` does the same for the highlight steps.
+Quarto's `code-line-fragment-indices` does the same for the highlight steps, with one value for each step after the first.
 The paragraph below was given index one, and the two highlights were given two and four, so the paragraph arrives first.
 
 ::: {.fragment fragment-index=1}
