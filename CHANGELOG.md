@@ -5,6 +5,7 @@
 - fix: An annotation tooltip on a highlight step now sits next to the marker that the reader sees, on the slide and in the PDF export. Before, it followed the marker in the unscrolled code, so it drifted down the slide and could leave it.
 - feat: Check the attributes of each code block against the schema while the document is built, and report a value of `code-annotation-fragment-indices` or `code-line-fragment-indices` that is not a list of numbers separated by commas. The check runs when the document lists `codefrag` under `filters`.
 - build: Update the vendored Lua modules to 2.15.1 and the schema module to 2.5.0.
+- fix: In the default PDF export, each annotation page now shows only its own tooltip. Before, a page also showed the tooltip of the page before it.
 - fix: The `extensions.codefrag` options now reach the plugin, so `enabled` and `patch-tooltip-overflow` take effect, and `on-annotation-shown` takes the name of a global function to run. Before, the plugin always used the defaults.
 
 ## 1.2.2 (2026-11-28)
