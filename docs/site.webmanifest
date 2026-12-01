@@ -1,0 +1,21 @@
+{
+  "name": "Revealjs Codefrag",
+  "description": "A RevealJS plugin that turns Quarto code annotations into fragments, so they are stepped through with the arrow keys.",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "/quarto-revealjs-codefrag/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/quarto-revealjs-codefrag/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#101216",
+  "background_color": "#101216",
+  "display": "standalone",
+  "start_url": "/quarto-revealjs-codefrag/"
+}
