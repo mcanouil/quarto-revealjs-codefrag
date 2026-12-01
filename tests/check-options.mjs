@@ -100,14 +100,20 @@ try {
   await missingPage.waitForFunction(() => typeof Reveal !== "undefined" && Reveal.isReady());
   for (const note of ["Load dplyr.", "Pipe mtcars.", "Filter rows."]) {
     await missingPage.evaluate(() => Reveal.next());
-    await missingPage.waitForFunction(
-      (text) =>
-        [...document.querySelectorAll("[data-tippy-root]")].some(
-          (root) => getComputedStyle(root).visibility !== "hidden" && root.textContent.trim() === text
-        ),
-      { timeout: 5_000 },
-      note
-    );
+    const shownNote = await missingPage
+      .waitForFunction(
+        (text) =>
+          [...document.querySelectorAll("[data-tippy-root]")].some(
+            (root) => getComputedStyle(root).visibility !== "hidden" && root.textContent.trim() === text
+          ),
+        { timeout: 5_000 },
+        note
+      )
+      .then(() => true, () => false);
+    if (!shownNote) {
+      failures.push(`no tooltip "${note}" on the missing-callback deck`);
+      break;
+    }
   }
   const warnings = messages.filter(
     (msg) => msg.type === "warn" && msg.text.includes("[codefrag] on-annotation-shown names")
