@@ -4,7 +4,8 @@
 --- @author Mickaël Canouil
 ---
 --- Checks the document configuration under `extensions.codefrag`, and the
---- attributes of each code block, against the extension schema. The rest of the extension is a Reveal.js plugin that runs
+--- attributes of each code block, against the extension schema. The rest of
+--- the extension is a Reveal.js plugin that runs
 --- in the browser, so this is the only place a fault in the configuration is
 --- seen while the document is built.
 
