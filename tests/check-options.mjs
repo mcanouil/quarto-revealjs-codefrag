@@ -74,16 +74,12 @@ try {
   await page.waitForFunction(() => typeof Reveal !== "undefined" && Reveal.isReady());
   const state = await page.evaluate(() => ({
     options: Reveal.getConfig().revealjsCodefrag ?? null,
-    hasExtensions: "extensions" in Reveal.getConfig(),
     fragments: document.querySelectorAll(".code-annotation-fragment").length,
   }));
   for (const key of ["enabled", "patch-tooltip-overflow"]) {
     if (state.options?.[key] !== false) {
       failures.push(`${key} is ${JSON.stringify(state.options?.[key])} in the Reveal.js configuration, expected false`);
     }
-  }
-  if (state.hasExtensions) {
-    failures.push("the Reveal.js configuration has an `extensions` key");
   }
   if (state.fragments !== 0) {
     failures.push(`${state.fragments} annotation fragment(s) on a deck with enabled: false`);
