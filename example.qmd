@@ -366,7 +366,7 @@ Left column is a regular code block; tooltips render in this slide without leavi
 
 ## Disabling the Plugin
 
-Disable fragment navigation while keeping tooltips:
+Turn the plugin off for this deck. Quarto still shows the tooltips:
 
 ```yaml
 revealjs-codefrag:

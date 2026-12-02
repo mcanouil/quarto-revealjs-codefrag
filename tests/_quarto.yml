@@ -12,3 +12,6 @@ project:
     - options-callback.qmd
     - options-missing-callback.qmd
     - options-no-patch.qmd
+
+revealjs-codefrag:
+  enabled: true

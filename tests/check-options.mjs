@@ -1,15 +1,17 @@
 /**
  * Regression test for the `revealjs-codefrag` options block.
  *
+ * The project sets `enabled: true` under `revealjs-codefrag`.
  * Loads options-disabled.html, rendered from a deck that sets
  * `enabled: false` and `patch-tooltip-overflow: false`, and asserts that the
- * options reach the Reveal.js configuration and that codefrag adds no
- * annotation fragment.
+ * options reach the Reveal.js configuration, that codefrag adds no
+ * annotation fragment, and that its stylesheet does not apply.
  * The same deck sets options for another extension under `extensions`, and
  * the test asserts that they stay out of the rendered page.
  * Then loads options-callback.html, rendered from a deck that names a global
- * function in `on-annotation-shown`, steps to each annotation, and asserts
- * that the function runs for each one.
+ * function in `on-annotation-shown` and takes `enabled` from the project,
+ * asserts that the plugin starts, steps to each annotation, and asserts that
+ * the function runs for each one.
  * Last, loads options-missing-callback.html, whose deck names a function
  * that no script defines, and asserts that the plugin writes one warning and
  * no error while stepping through the annotations.
@@ -75,6 +77,7 @@ try {
   const state = await page.evaluate(() => ({
     options: Reveal.getConfig().revealjsCodefrag ?? null,
     fragments: document.querySelectorAll(".code-annotation-fragment").length,
+    styled: Reveal.getRevealElement().classList.contains("codefrag"),
   }));
   for (const key of ["enabled", "patch-tooltip-overflow"]) {
     if (state.options?.[key] !== false) {
@@ -84,11 +87,26 @@ try {
   if (state.fragments !== 0) {
     failures.push(`${state.fragments} annotation fragment(s) on a deck with enabled: false`);
   }
+  if (state.styled) {
+    failures.push("the plugin stylesheet applies on a deck with enabled: false");
+  }
   await page.close();
 
   const callbackPage = await browser.newPage();
   await callbackPage.goto(`file://${CALLBACK_HTML}#/annotated-code`, { waitUntil: "networkidle0" });
   await callbackPage.waitForFunction(() => typeof Reveal !== "undefined" && Reveal.isReady());
+  // The deck sets no `enabled`, so the plugin starts from the project value.
+  const started = await callbackPage.evaluate(() => ({
+    enabled: Reveal.getConfig().revealjsCodefrag?.enabled,
+    fragments: document.querySelectorAll(".code-annotation-fragment").length,
+    styled: Reveal.getRevealElement().classList.contains("codefrag"),
+  }));
+  if (started.enabled !== true) {
+    failures.push(`enabled is ${JSON.stringify(started.enabled)} on a deck that takes the project value, expected true`);
+  }
+  if (started.fragments === 0 || !started.styled) {
+    failures.push("the plugin did not start on a deck that takes enabled: true from the project");
+  }
   // codefrag batches tooltip updates per animation frame, so wait for each step.
   for (let step = 1; step <= 3; step++) {
     await callbackPage.evaluate(() => Reveal.next());

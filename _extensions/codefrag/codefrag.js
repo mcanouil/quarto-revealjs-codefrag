@@ -17,7 +17,7 @@
  * Configuration:
  * ```yaml
  * revealjs-codefrag:
- *   enabled: true            # default
+ *   enabled: true            # default; false leaves the deck as Quarto made it
  *   patch-tooltip-overflow: true  # default; set false to keep Quarto's appendTo
  *   on-annotation-shown: myHandler  # name of a global function, window.myHandler
  * ```
@@ -922,12 +922,17 @@ window.RevealJsCodefrag = function () {
 
     init: function (deck) {
       const config = deck.getConfig();
+      // A deck with `enabled: false` gets nothing from the plugin: no
+      // fragment, no tooltip patch and no style.
+      if (!getEnabled(config)) return;
+
+      // The stylesheet applies only below this class.
+      deck.getRevealElement().classList.add("codefrag");
+
       patchTooltipOverflow = getPatchTooltipOverflow(config);
       onAnnotationShownName = getOnAnnotationShown(config);
 
       if (patchTooltipOverflow) deck.on("ready", patchAnnotationTooltips);
-
-      if (!getEnabled(config)) return;
 
       // Phase 1: before Reveal.js sortAll() for correct DOM-order indexing.
       createAnnotationFragments();

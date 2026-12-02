@@ -437,8 +437,9 @@ revealjs-codefrag:
   patch-tooltip-overflow: true
 ```
 
-Set `enabled: false` to stop the plugin from turning the annotations into fragments.
-The tooltip overflow fix still applies, unless you also set `patch-tooltip-overflow: false`.
+Set `enabled: false` to turn the plugin off.
+The deck then gets no fragment, no tooltip overflow fix and no style from the plugin.
+A deck can set it in its front matter to turn the plugin off for that page only, when `_quarto.yml` leaves it on.
 Set `patch-tooltip-overflow: false` to keep the tooltip container that Quarto picks.
 The [Reference](reference.qmd#options) describes each option.
 

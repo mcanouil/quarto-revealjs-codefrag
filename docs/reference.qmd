@@ -34,7 +34,7 @@ revealjs-codefrag:
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `enabled` | `true` | Whether annotations are turned into fragments. Anything other than a boolean is read as `true`. The overflow fix does not depend on it. |
+| `enabled` | `true` | Whether the plugin runs. Set `false` to turn off the fragments, the overflow fix and the style of the plugin. Anything other than a boolean is read as `true`. |
 | `patch-tooltip-overflow` | `true` | Move the tooltip up to the slide when an ancestor between the anchor and the slide clips overflow. Anything other than a boolean is read as `true`. |
 | `on-annotation-shown` | none | The name of a global JavaScript function, `window.<name>`, run each time a tooltip shows. |
 
