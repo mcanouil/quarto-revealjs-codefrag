@@ -7,7 +7,7 @@ Annotations synchronise with line highlighting where both are used, and the tool
 ## Installation
 
 ```bash
-quarto add mcanouil/quarto-revealjs-codefrag@1.3.0
+quarto add mcanouil/quarto-revealjs-codefrag@1.4.0
 ```
 
 This will install the extension under the `_extensions` subdirectory.
