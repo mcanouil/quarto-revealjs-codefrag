@@ -23,10 +23,10 @@
  * that the tooltip stays in the container Quarto picks, not the slide.
  *
  * Run: `node tests/check-options.mjs` from the project root.
- * It first renders options-disabled.qmd with `QUARTO_SCHEMA_STRICT=1`, and
- * fails if that render stops: the deck lists the filter and holds an invalid
- * attribute, so the render stops only if the schema check ignores
- * `enabled: false`.
+ * It first renders options-enabled-invalid.qmd and options-disabled.qmd.
+ * Both decks list the filter and hold an invalid attribute. The schema check
+ * must report it on the first deck, and must report nothing on the second,
+ * because `enabled: false` turns the schema check off.
  * Requires the other options-*.html decks beside this file, produced by
  * `quarto render tests`, and puppeteer available via the same resolution
  * rules as fragment-map.mjs.
@@ -65,20 +65,38 @@ async function loadPuppeteer() {
   );
 }
 
-// The disabled deck lists the filter and holds an invalid attribute, so a
-// strict render stops if the schema check runs on a deck with enabled: false.
-const strictRender = spawnSync("quarto", ["render", resolve(TESTS_DIR, "options-disabled.qmd")], {
-  cwd: resolve(TESTS_DIR, ".."),
-  env: { ...process.env, QUARTO_SCHEMA_STRICT: "1" },
-  stdio: ["ignore", "pipe", "pipe"],
-  encoding: "utf8",
-});
-if (strictRender.status !== 0) {
-  process.stderr.write(strictRender.stdout || "");
-  process.stderr.write(strictRender.stderr || "");
-  process.stderr.write(
-    "FAIL: the strict render of options-disabled.qmd stopped, so the schema check ran on a deck with enabled: false.\n"
-  );
+// Both decks list the filter and hold the same invalid attribute. The
+// schema check reports it on the enabled deck, and must report nothing on the
+// disabled deck. Strict mode is unset, so the enabled deck still renders.
+function renderDeck(name) {
+  const env = { ...process.env };
+  delete env.QUARTO_SCHEMA_STRICT;
+  const result = spawnSync("quarto", ["render", resolve(TESTS_DIR, name)], {
+    cwd: resolve(TESTS_DIR, ".."),
+    env,
+    stdio: ["ignore", "pipe", "pipe"],
+    encoding: "utf8",
+  });
+  if (result.error) {
+    process.stderr.write(`Could not run quarto to render ${name}: ${result.error.message}\n`);
+    process.exit(1);
+  }
+  const output = `${result.stdout}${result.stderr}`;
+  if (result.status !== 0) {
+    process.stderr.write(output);
+    process.stderr.write(`quarto render ${name} exited with status ${result.status}.\n`);
+    process.exit(1);
+  }
+  return output;
+}
+
+const SCHEMA_FINDING = "code-annotation-fragment-indices: does not match required pattern";
+if (!renderDeck("options-enabled-invalid.qmd").includes(SCHEMA_FINDING)) {
+  process.stderr.write("FAIL: the schema check did not report the invalid attribute on options-enabled-invalid.qmd.\n");
+  process.exit(1);
+}
+if (renderDeck("options-disabled.qmd").includes(SCHEMA_FINDING)) {
+  process.stderr.write("FAIL: the schema check ran on options-disabled.qmd, a deck with enabled: false.\n");
   process.exit(1);
 }
 

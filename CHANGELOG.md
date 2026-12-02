@@ -3,7 +3,7 @@
 ## Unreleased
 
 - fix: Set the options under `revealjs-codefrag` in place of `extensions.codefrag`. Before, Quarto copied the whole `extensions` map, with the options of every other extension, into the Reveal.js configuration of the page.
-- feat: `enabled: false` under `revealjs-codefrag` now turns the whole plugin off for the deck. It adds no fragment, no tooltip fix and no style, and the schema check skips the deck. Set `enabled: true` in `_quarto.yml` and `enabled: false` in one deck to leave that deck alone.
+- feat: `enabled: false` under `revealjs-codefrag` now turns the whole plugin off for the deck. It adds no fragment, no tooltip fix and no style, and the check of the code block attributes skips the deck. Set `enabled: true` in `_quarto.yml` and `enabled: false` in one deck to leave that deck alone.
 - build: Update the vendored Lua modules to 2.16.0 and the schema module to 2.6.0.
 
 ## 1.3.0 (2026-12-01)

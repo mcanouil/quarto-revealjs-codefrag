@@ -9,6 +9,10 @@ tests/tooltip-pdf.html
 tests/tooltip-pdf_files/
 tests/options-disabled.html
 tests/options-disabled_files/
+tests/options-disabled-string.html
+tests/options-disabled-string_files/
+tests/options-enabled-invalid.html
+tests/options-enabled-invalid_files/
 tests/options-callback.html
 tests/options-callback_files/
 tests/options-missing-callback.html

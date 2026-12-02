@@ -96,15 +96,25 @@ window.RevealJsCodefrag = function () {
   }
 
   /**
-   * The schema reads the string "false" as `false`, so the plugin does too.
-   * Any other value leaves the plugin on.
+   * Read a boolean option that defaults to `true`. The schema reads the
+   * string "false" as `false`, so the plugin does too. Any other value
+   * reads as `true`.
+   * @param {Object} config
+   * @param {string} key
+   * @returns {boolean}
+   */
+  function getSwitch(config, key) {
+    const value = getCodefragOptions(config)[key];
+    if (typeof value === "string") return value.toLowerCase() !== "false";
+    return value !== false;
+  }
+
+  /**
    * @param {Object} config
    * @returns {boolean} True if enabled (default).
    */
   function getEnabled(config) {
-    const value = getCodefragOptions(config)["enabled"];
-    if (typeof value === "string") return value.toLowerCase() !== "false";
-    return value !== false;
+    return getSwitch(config, "enabled");
   }
 
   /**
@@ -112,8 +122,7 @@ window.RevealJsCodefrag = function () {
    * @returns {boolean} True when the appendTo patch should run (default).
    */
   function getPatchTooltipOverflow(config) {
-    const value = getCodefragOptions(config)["patch-tooltip-overflow"];
-    return typeof value === "boolean" ? value : true;
+    return getSwitch(config, "patch-tooltip-overflow");
   }
 
   /**
