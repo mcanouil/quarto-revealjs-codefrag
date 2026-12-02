@@ -54,10 +54,10 @@ node tests/check-tooltip-position.mjs
 
 The `_quarto.yml` project sets `enabled: true` under `revealjs-codefrag`.
 
-The check first renders `options-enabled-invalid.qmd` and `options-disabled.qmd`.
-Both decks list `codefrag` under `filters` and have a code block with invalid `code-annotation-fragment-indices`.
-`options-enabled-invalid.qmd` leaves `enabled` on, and `options-disabled.qmd` sets `enabled: false`.
-The schema check must report the attribute on the first deck, and must report nothing on the second deck.
+The check first renders `options-enabled-invalid.qmd`, `options-disabled.qmd` and `options-disabled-string.qmd`.
+The three decks list `codefrag` under `filters` and have a code block with invalid `code-annotation-fragment-indices`.
+`options-enabled-invalid.qmd` leaves `enabled` on, `options-disabled.qmd` sets `enabled: false`, and `options-disabled-string.qmd` sets `enabled: "false"`.
+The schema check must report the attribute on the first deck, and must report nothing on the other two decks.
 
 Then the check loads `options-disabled.html`, whose deck also sets `patch-tooltip-overflow: false` under `revealjs-codefrag`.
 It makes sure that both values reach the RevealJS deck configuration, that the plugin adds no annotation fragment, and that the stylesheet of the plugin does not apply.

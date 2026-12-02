@@ -23,10 +23,11 @@
  * that the tooltip stays in the container Quarto picks, not the slide.
  *
  * Run: `node tests/check-options.mjs` from the project root.
- * It first renders options-enabled-invalid.qmd and options-disabled.qmd.
- * Both decks list the filter and hold an invalid attribute. The schema check
- * must report it on the first deck, and must report nothing on the second,
- * because `enabled: false` turns the schema check off.
+ * It first renders options-enabled-invalid.qmd, options-disabled.qmd and
+ * options-disabled-string.qmd. The decks list the filter and hold an invalid
+ * attribute. The schema check must report it on the first deck, and must
+ * report nothing on the other two, because `enabled: false` (or the string
+ * "false") turns the schema check off.
  * Requires the other options-*.html decks beside this file, produced by
  * `quarto render tests`, and puppeteer available via the same resolution
  * rules as fragment-map.mjs.
@@ -95,9 +96,11 @@ if (!renderDeck("options-enabled-invalid.qmd").includes(SCHEMA_FINDING)) {
   process.stderr.write("FAIL: the schema check did not report the invalid attribute on options-enabled-invalid.qmd.\n");
   process.exit(1);
 }
-if (renderDeck("options-disabled.qmd").includes(SCHEMA_FINDING)) {
-  process.stderr.write("FAIL: the schema check ran on options-disabled.qmd, a deck with enabled: false.\n");
-  process.exit(1);
+for (const [name, value] of [["options-disabled.qmd", "false"], ["options-disabled-string.qmd", '"false"']]) {
+  if (renderDeck(name).includes(SCHEMA_FINDING)) {
+    process.stderr.write(`FAIL: the schema check ran on ${name}, a deck with enabled: ${value}.\n`);
+    process.exit(1);
+  }
 }
 
 for (const html of [TARGET_HTML, STRING_HTML, CALLBACK_HTML, MISSING_CALLBACK_HTML, NO_PATCH_HTML]) {
