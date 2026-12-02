@@ -32,6 +32,9 @@
 --- A schema may name `optionsKey`, a top-level metadata key that holds its
 --- options in place of `extensions.<name>`. `options` hands that key to
 --- `extract_meta_options`, which reads it from Quarto Wizard schema 2.6.0.
+--- A document that still sets `extensions.<name>` gets a warning that names
+--- the `optionsKey`, because nothing reads that block. Each checker reports it
+--- once, so an extension with a filter and a shortcode reports it twice.
 ---
 --- `enabled` is the switch an extension reads to turn itself off for one
 --- document. It is never implied: it answers false only when the schema
@@ -380,6 +383,22 @@ function Checker:options(meta)
   --- @type table<string, any>
   local provided = self.validator.extract_meta_options(meta, self.extension, loaded.optionsKey)
   local valid, errors, warnings, merged = self.validator.validate(provided, loaded.options)
+
+  -- A document written before the schema named `optionsKey` still holds its
+  -- options under `extensions.<name>`, which nothing reads any more. Without
+  -- this warning the old block is dropped with no message. A bare key is YAML
+  -- null, which Pandoc delivers as an empty string, and counts as absent, as
+  -- it does for the validator.
+  local extensions = meta and meta.extensions
+  local old_block = nil
+  if type(extensions) == 'table' then
+    old_block = extensions[self.extension]
+  end
+  if loaded.optionsKey ~= nil and old_block ~= nil and old_block ~= '' then
+    self:_report('option_warning', string.format(
+      'Options under "extensions.%s" are ignored. Set them under "%s".',
+      self.extension, loaded.optionsKey))
+  end
 
   for _, message in ipairs(warnings) do
     self:_report('option_warning', message)
