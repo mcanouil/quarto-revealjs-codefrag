@@ -290,7 +290,7 @@ Where the message is written, that step pairs with no annotation, so an annotati
 
 ## Checking the configuration while you render
 
-Name the extension under `filters:` as well as under `revealjs-plugins:` and the render checks the `extensions.codefrag` block.
+Name the extension under `filters:` as well as under `revealjs-plugins:` and the render checks the `revealjs-codefrag` block.
 
 ```yaml
 format:
@@ -300,10 +300,9 @@ revealjs-plugins:
   - codefrag
 filters:
   - codefrag
-extensions:
-  codefrag:
-    enabled: "yes"
-    patch-tooltip-overflows: true
+revealjs-codefrag:
+  enabled: "yes"
+  patch-tooltip-overflows: true
 ```
 
 That block has a misspelt key and a string where a boolean belongs.
@@ -397,9 +396,8 @@ format:
     include-in-header: _includes/annotation-hook.html
 revealjs-plugins:
   - codefrag
-extensions:
-  codefrag:
-    on-annotation-shown: logAnnotation
+revealjs-codefrag:
+  on-annotation-shown: logAnnotation
 ```
 
 The leading underscore on the directory keeps Quarto from treating the file as a page of its own.
@@ -434,10 +432,9 @@ Only `pdf-separate-fragments: true` keeps an annotation paired with a highlight,
 ## Options
 
 ```yaml
-extensions:
-  codefrag:
-    enabled: true
-    patch-tooltip-overflow: true
+revealjs-codefrag:
+  enabled: true
+  patch-tooltip-overflow: true
 ```
 
 Set `enabled: false` to stop the plugin from turning the annotations into fragments.

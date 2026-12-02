@@ -12,5 +12,4 @@ contributes:
       stylesheet:
         - codefrag.css
       config:
-        extensions:
-          codefrag: {}
+        revealjsCodefrag: {}

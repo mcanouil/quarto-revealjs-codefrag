@@ -6,10 +6,12 @@ format:
     code-annotations: select
 revealjs-plugins:
   - codefrag
+revealjs-codefrag:
+  enabled: false
+  patch-tooltip-overflow: false
 extensions:
-  codefrag:
-    enabled: false
-    patch-tooltip-overflow: false
+  other-extension:
+    marker: codefrag-leak-marker
 ---
 
 ## Annotated code

@@ -14,9 +14,8 @@ format:
         </script>
 revealjs-plugins:
   - codefrag
-extensions:
-  codefrag:
-    on-annotation-shown: codefragShown
+revealjs-codefrag:
+  on-annotation-shown: codefragShown
 ---
 
 ## Annotated code

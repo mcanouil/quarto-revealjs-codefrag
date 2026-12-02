@@ -16,11 +16,10 @@
  *
  * Configuration:
  * ```yaml
- * extensions:
- *   codefrag:
- *     enabled: true            # default
- *     patch-tooltip-overflow: true  # default; set false to keep Quarto's appendTo
- *     on-annotation-shown: myHandler  # name of a global function, window.myHandler
+ * revealjs-codefrag:
+ *   enabled: true            # default
+ *   patch-tooltip-overflow: true  # default; set false to keep Quarto's appendTo
+ *   on-annotation-shown: myHandler  # name of a global function, window.myHandler
  * ```
  *
  * Custom annotation fragment indices:
@@ -93,7 +92,7 @@ window.RevealJsCodefrag = function () {
    * @returns {Object} Plugin options namespace, or an empty object.
    */
   function getCodefragOptions(config) {
-    return config["extensions"]?.["codefrag"] ?? {};
+    return config.revealjsCodefrag ?? {};
   }
 
   /**

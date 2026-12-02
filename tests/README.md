@@ -52,8 +52,9 @@ node tests/check-tooltip-position.mjs
 
 ## `check-options.mjs`
 
-Loads `options-disabled.html`, rendered from a deck that sets `enabled: false` and `patch-tooltip-overflow: false` under `extensions.codefrag`.
+Loads `options-disabled.html`, rendered from a deck that sets `enabled: false` and `patch-tooltip-overflow: false` under `revealjs-codefrag`.
 It makes sure that both values reach the RevealJS deck configuration, and that the plugin adds no annotation fragment.
+The same deck sets options for another extension under `extensions`, and the check makes sure that those options are absent from the rendered page.
 It then loads `options-callback.html`, whose deck names a global function in `on-annotation-shown`, and makes sure that the function runs for each annotation.
 Last, it loads `options-missing-callback.html`, whose deck names a function that no script defines, and makes sure that the plugin writes one warning and no error.
 It also loads `options-no-patch.html`, whose deck sets `patch-tooltip-overflow: false` around a clipping container, and makes sure that the tooltip stays in the container that Quarto picks.

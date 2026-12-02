@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Set the options under `revealjs-codefrag` in place of `extensions.codefrag`. Before, Quarto copied the whole `extensions` map, with the options of every other extension, into the Reveal.js configuration of the page.
+
 ## 1.3.0 (2026-12-01)
 
 - fix: An annotation tooltip on a highlight step now sits next to the marker that the reader sees, on the slide and in the PDF export. Before, it followed the marker in the unscrolled code, so it drifted down the slide and could leave it.

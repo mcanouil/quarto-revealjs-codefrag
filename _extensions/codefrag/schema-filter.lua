@@ -3,7 +3,7 @@
 --- @copyright 2026 Mickaël Canouil
 --- @author Mickaël Canouil
 ---
---- Checks the document configuration under `extensions.codefrag`, and the
+--- Checks the document configuration under `revealjs-codefrag`, and the
 --- attributes of each code block, against the extension schema. The rest of
 --- the extension is a Reveal.js plugin that runs in the browser, so this is the
 --- only place a fault in the configuration is seen while the document is built.
@@ -31,10 +31,14 @@ local checker = check.new(schema, EXTENSION_NAME)
 
 --- Check the document configuration against the extension schema.
 --- The metadata is returned unchanged: this pass reports only.
+---
+--- The options live under `revealjs-codefrag`, the key that Quarto merges into
+--- the Reveal.js configuration. The validator reads `extensions.<name>` only,
+--- so the block is handed to it under that name.
 --- @param meta pandoc.Meta The document metadata
 --- @return pandoc.Meta The metadata, unchanged
 local function check_options(meta)
-  checker:options(meta)
+  checker:options({ extensions = { [EXTENSION_NAME] = meta['revealjs-codefrag'] } })
   return meta
 end
 

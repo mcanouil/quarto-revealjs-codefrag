@@ -3,9 +3,8 @@
 
 # Extension-level metadata options.
 # Configured in _quarto.yml, _metadata.yml, or document front matter:
-#   extensions:
-#     codefrag:
-#       enabled: true
+#   revealjs-codefrag:
+#     enabled: true
 
 $schema: https://m.canouil.dev/quarto-wizard/assets/schema/v2/extension-schema.json
 
