@@ -66,9 +66,11 @@ async function loadPuppeteer() {
   );
 }
 
-// Both decks list the filter and hold the same invalid attribute. The
+// The three decks list the filter and hold the same invalid attribute. The
 // schema check reports it on the enabled deck, and must report nothing on the
-// disabled deck. Strict mode is unset, so the enabled deck still renders.
+// two disabled decks. Strict mode is unset, so the enabled deck still renders.
+// The renders run one at a time, because each one copies and removes
+// tests/_extensions.
 function renderDeck(name) {
   const env = { ...process.env };
   delete env.QUARTO_SCHEMA_STRICT;

@@ -17,7 +17,7 @@ If you are using version control, you will want to check in this directory.
 
 The plugin reads its configuration from the `revealjs-codefrag` key.
 Set `enabled: false` to turn the plugin off.
-The plugin then adds no fragment, no tooltip fix and no style, and the deck looks as Quarto makes it.
+The [reference](https://m.canouil.dev/quarto-revealjs-codefrag/reference.html#options) lists what it turns off.
 
 The value can come from `_quarto.yml`, so it applies to all the decks of a project:
 
