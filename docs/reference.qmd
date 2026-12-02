@@ -34,8 +34,8 @@ revealjs-codefrag:
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `enabled` | `true` | Whether annotations are turned into fragments. Anything other than a boolean is read as `true`. The overflow fix does not depend on it. |
-| `patch-tooltip-overflow` | `true` | Move the tooltip up to the slide when an ancestor between the anchor and the slide clips overflow. Anything other than a boolean is read as `true`. |
+| `enabled` | `true` | Whether the plugin runs. Set `false` to turn off the fragments, the overflow fix, the style of the plugin and the schema check of the code blocks. The string `"false"` is read as `false`, and any other value is read as `true`. |
+| `patch-tooltip-overflow` | `true` | Move the tooltip up to the slide when an ancestor between the anchor and the slide clips overflow. The string `"false"` is read as `false`, and any other value is read as `true`. |
 | `on-annotation-shown` | none | The name of a global JavaScript function, `window.<name>`, run each time a tooltip shows. |
 
 : Options under `revealjs-codefrag`. {.striped .hover tbl-colwidths="[26,10,64]"}
@@ -66,6 +66,7 @@ The plugin pairs the annotations with the highlight steps after Quarto sets thes
 
 The schema check reads `code-annotation-fragment-indices` on every code block and reports a value that is not a list of numbers separated by commas.
 The check runs only when the document lists `codefrag` under `filters`, as the [home page](index.qmd#quick-start) shows.
+It does not run on a deck that sets `enabled: false`.
 
 In `code-annotation-fragment-indices`, a token that is not a number writes a console warning and leaves that slot without an index, rather than failing the slide.
 A list whose length does not match the number of annotations also writes a console warning, and the slots with no value of their own are left without an index.

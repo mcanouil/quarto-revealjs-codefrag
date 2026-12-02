@@ -1,0 +1,21 @@
+---
+title: "Codefrag Options: Enabled With an Invalid Attribute"
+format:
+  revealjs:
+    output-file: options-enabled-invalid
+    code-annotations: select
+revealjs-plugins:
+  - codefrag
+filters:
+  - codefrag
+---
+
+## Invalid indices
+
+```{.r code-annotation-fragment-indices="a,b"}
+x <- 1                    # <1>
+y <- 2                    # <2>
+```
+
+1. Set x.
+2. Set y.

@@ -52,12 +52,21 @@ node tests/check-tooltip-position.mjs
 
 ## `check-options.mjs`
 
-Loads `options-disabled.html`, rendered from a deck that sets `enabled: false` and `patch-tooltip-overflow: false` under `revealjs-codefrag`.
-It makes sure that both values reach the RevealJS deck configuration, and that the plugin adds no annotation fragment.
+The `_quarto.yml` project sets `enabled: true` under `revealjs-codefrag`.
+
+The check first renders `options-enabled-invalid.qmd`, `options-disabled.qmd` and `options-disabled-string.qmd`.
+The three decks list `codefrag` under `filters` and have a code block with invalid `code-annotation-fragment-indices`.
+`options-enabled-invalid.qmd` leaves `enabled` on, `options-disabled.qmd` sets `enabled: false`, and `options-disabled-string.qmd` sets `enabled: "false"`.
+The schema check must report the attribute on the first deck, and must report nothing on the other two decks.
+
+Then the check loads `options-disabled.html`, whose deck also sets `patch-tooltip-overflow: false` under `revealjs-codefrag`.
+It makes sure that both values reach the RevealJS deck configuration, that the plugin adds no annotation fragment, and that the stylesheet of the plugin does not apply.
 The same deck sets options for another extension under `extensions`, and the check makes sure that those options are absent from the rendered page.
-It then loads `options-callback.html`, whose deck names a global function in `on-annotation-shown`, and makes sure that the function runs for each annotation.
-Last, it loads `options-missing-callback.html`, whose deck names a function that no script defines, and makes sure that the plugin writes one warning and no error.
-It also loads `options-no-patch.html`, whose deck sets `patch-tooltip-overflow: false` around a clipping container, and makes sure that the tooltip stays in the container that Quarto picks.
+It loads `options-disabled-string.html`, whose deck writes `enabled: "false"` as a string, and makes sure that the plugin stays off.
+It loads `options-callback.html`, whose deck names a global function in `on-annotation-shown` and takes `enabled` from the project.
+It makes sure that the plugin starts, and that the function runs for each annotation.
+It loads `options-missing-callback.html`, whose deck names a function that no script defines, and makes sure that the plugin writes one warning and no error.
+Last, it loads `options-no-patch.html`, whose deck sets `patch-tooltip-overflow: false` around a clipping container, and makes sure that the tooltip stays in the container that Quarto picks.
 
 Render the fixture first, then run the check from the project root:
 

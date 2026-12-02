@@ -3,6 +3,8 @@
 ## Unreleased
 
 - fix: Set the options under `revealjs-codefrag` in place of `extensions.codefrag`. Before, Quarto copied the whole `extensions` map, with the options of every other extension, into the Reveal.js configuration of the page.
+- feat: `enabled: false` under `revealjs-codefrag` now turns the whole plugin off for the deck, the tooltip fix and the styles included. The reference page lists what it turns off. (#39)
+- build: Update the vendored Lua modules to 2.17.0 and the schema module to 2.6.0. A document that still sets `extensions.codefrag` now gets a warning that names `revealjs-codefrag`. (#39)
 
 ## 1.3.0 (2026-12-01)
 

@@ -9,6 +9,11 @@ project:
     - failing-bugs.qmd
     - tooltip-pdf.qmd
     - options-disabled.qmd
+    - options-disabled-string.qmd
+    - options-enabled-invalid.qmd
     - options-callback.qmd
     - options-missing-callback.qmd
     - options-no-patch.qmd
+
+revealjs-codefrag:
+  enabled: true

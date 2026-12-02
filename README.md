@@ -13,6 +13,30 @@ quarto add mcanouil/quarto-revealjs-codefrag@1.3.0
 This will install the extension under the `_extensions` subdirectory.
 If you are using version control, you will want to check in this directory.
 
+## Turn the plugin off
+
+The plugin reads its configuration from the `revealjs-codefrag` key.
+Set `enabled: false` to turn the plugin off.
+The [reference](https://m.canouil.dev/quarto-revealjs-codefrag/reference.html#options) lists what it turns off.
+
+The value can come from `_quarto.yml`, so it applies to all the decks of a project:
+
+```yaml
+revealjs-codefrag:
+  enabled: true
+```
+
+A deck can turn the plugin off for its own page in its front matter:
+
+```yaml
+---
+revealjs-plugins:
+  - codefrag
+revealjs-codefrag:
+  enabled: false
+---
+```
+
 ## Schema check
 
 The check of the document options and the code block attributes is opt-in.

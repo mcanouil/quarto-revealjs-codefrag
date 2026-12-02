@@ -1,0 +1,35 @@
+---
+title: "Codefrag Options: Disabled With a String"
+format:
+  revealjs:
+    output-file: options-disabled-string
+    code-annotations: select
+revealjs-plugins:
+  - codefrag
+filters:
+  - codefrag
+revealjs-codefrag:
+  enabled: "false"
+---
+
+## Annotated code
+
+```{.r}
+library(dplyr)            # <1>
+mtcars |>                 # <2>
+  filter(mpg > 20)        # <3>
+```
+
+1. Load dplyr.
+2. Pipe mtcars.
+3. Filter rows.
+
+## Invalid indices
+
+```{.r code-annotation-fragment-indices="a,b"}
+x <- 1                    # <1>
+y <- 2                    # <2>
+```
+
+1. Set x.
+2. Set y.
