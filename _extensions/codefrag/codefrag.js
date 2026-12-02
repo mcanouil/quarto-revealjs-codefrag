@@ -96,12 +96,15 @@ window.RevealJsCodefrag = function () {
   }
 
   /**
+   * The schema reads the string "false" as `false`, so the plugin does too.
+   * Any other value leaves the plugin on.
    * @param {Object} config
    * @returns {boolean} True if enabled (default).
    */
   function getEnabled(config) {
     const value = getCodefragOptions(config)["enabled"];
-    return typeof value === "boolean" ? value : true;
+    if (typeof value === "string") return value.toLowerCase() !== "false";
+    return value !== false;
   }
 
   /**

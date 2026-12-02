@@ -56,7 +56,9 @@ The `_quarto.yml` project sets `enabled: true` under `revealjs-codefrag`.
 Loads `options-disabled.html`, rendered from a deck that sets `enabled: false` and `patch-tooltip-overflow: false` under `revealjs-codefrag`.
 It makes sure that both values reach the RevealJS deck configuration, that the plugin adds no annotation fragment, and that the stylesheet of the plugin does not apply.
 The same deck lists `codefrag` under `filters` and has a code block with invalid `code-annotation-fragment-indices`.
-With `QUARTO_SCHEMA_STRICT=1`, the render stops if the schema check runs on that deck, so a strict render makes sure that `enabled: false` also turns the check off.
+The check first renders that deck again with `QUARTO_SCHEMA_STRICT=1`.
+If the schema check runs on that deck, the render stops and the check fails, so `enabled: false` must also turn the schema check off.
+It also loads `options-disabled-string.html`, whose deck writes `enabled: "false"` as a string, and makes sure that the plugin stays off.
 The same deck sets options for another extension under `extensions`, and the check makes sure that those options are absent from the rendered page.
 It then loads `options-callback.html`, whose deck names a global function in `on-annotation-shown` and takes `enabled` from the project.
 It makes sure that the plugin starts, and that the function runs for each annotation.
@@ -66,7 +68,7 @@ It also loads `options-no-patch.html`, whose deck sets `patch-tooltip-overflow: 
 Render the fixture first, then run the check from the project root:
 
 ```bash
-QUARTO_SCHEMA_STRICT=1 quarto render tests
+quarto render tests
 node tests/check-options.mjs
 ```
 

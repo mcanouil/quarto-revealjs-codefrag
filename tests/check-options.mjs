@@ -6,6 +6,9 @@
  * `enabled: false` and `patch-tooltip-overflow: false`, and asserts that the
  * options reach the Reveal.js configuration, that codefrag adds no
  * annotation fragment, and that its stylesheet does not apply.
+ * Loads options-disabled-string.html, whose deck writes `enabled: "false"`
+ * as a string, and asserts that the plugin stays off there too, as the
+ * schema reads that string as `false`.
  * The same deck sets options for another extension under `extensions`, and
  * the test asserts that they stay out of the rendered page.
  * Then loads options-callback.html, rendered from a deck that names a global
@@ -20,17 +23,23 @@
  * that the tooltip stays in the container Quarto picks, not the slide.
  *
  * Run: `node tests/check-options.mjs` from the project root.
- * Requires the four options-*.html decks beside this file, produced by
+ * It first renders options-disabled.qmd with `QUARTO_SCHEMA_STRICT=1`, and
+ * fails if that render stops: the deck lists the filter and holds an invalid
+ * attribute, so the render stops only if the schema check ignores
+ * `enabled: false`.
+ * Requires the other options-*.html decks beside this file, produced by
  * `quarto render tests`, and puppeteer available via the same resolution
  * rules as fragment-map.mjs.
  */
 
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const TESTS_DIR = dirname(fileURLToPath(import.meta.url));
 const TARGET_HTML = resolve(TESTS_DIR, "options-disabled.html");
+const STRING_HTML = resolve(TESTS_DIR, "options-disabled-string.html");
 const CALLBACK_HTML = resolve(TESTS_DIR, "options-callback.html");
 const MISSING_CALLBACK_HTML = resolve(TESTS_DIR, "options-missing-callback.html");
 const NO_PATCH_HTML = resolve(TESTS_DIR, "options-no-patch.html");
@@ -56,7 +65,24 @@ async function loadPuppeteer() {
   );
 }
 
-for (const html of [TARGET_HTML, CALLBACK_HTML, MISSING_CALLBACK_HTML, NO_PATCH_HTML]) {
+// The disabled deck lists the filter and holds an invalid attribute, so a
+// strict render stops if the schema check runs on a deck with enabled: false.
+const strictRender = spawnSync("quarto", ["render", resolve(TESTS_DIR, "options-disabled.qmd")], {
+  cwd: resolve(TESTS_DIR, ".."),
+  env: { ...process.env, QUARTO_SCHEMA_STRICT: "1" },
+  stdio: ["ignore", "pipe", "pipe"],
+  encoding: "utf8",
+});
+if (strictRender.status !== 0) {
+  process.stderr.write(strictRender.stdout || "");
+  process.stderr.write(strictRender.stderr || "");
+  process.stderr.write(
+    "FAIL: the strict render of options-disabled.qmd stopped, so the schema check ran on a deck with enabled: false.\n"
+  );
+  process.exit(1);
+}
+
+for (const html of [TARGET_HTML, STRING_HTML, CALLBACK_HTML, MISSING_CALLBACK_HTML, NO_PATCH_HTML]) {
   if (!existsSync(html)) {
     process.stderr.write(`${html} not found. Run \`quarto render tests\` first.\n`);
     process.exit(1);
@@ -91,6 +117,18 @@ try {
     failures.push("the plugin stylesheet applies on a deck with enabled: false");
   }
   await page.close();
+
+  // The schema reads the string "false" as false, so the plugin must too.
+  const stringPage = await browser.newPage();
+  await stringPage.goto(`file://${STRING_HTML}`, { waitUntil: "networkidle0" });
+  await stringPage.waitForFunction(() => typeof Reveal !== "undefined" && Reveal.isReady());
+  const stringFragments = await stringPage.evaluate(
+    () => document.querySelectorAll(".code-annotation-fragment").length
+  );
+  if (stringFragments !== 0) {
+    failures.push(`${stringFragments} annotation fragment(s) on a deck with enabled: "false"`);
+  }
+  await stringPage.close();
 
   const callbackPage = await browser.newPage();
   await callbackPage.goto(`file://${CALLBACK_HTML}#/annotated-code`, { waitUntil: "networkidle0" });
