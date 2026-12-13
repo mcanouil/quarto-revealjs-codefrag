@@ -73,7 +73,7 @@ The arrow keys step through them, the tooltip appears as each is revealed, and a
 The sample slide has four annotations.
 The clip presses the Right Arrow key four times, and the tooltip moves to the next marker on each press.
 
-{{< clip assets/gallery/codefrag-clip.mp4 poster=assets/gallery/codefrag-poster.png loop >}}
+{{< clip assets/gallery/codefrag-clip.mp4 poster=assets/gallery/codefrag-poster.png autoplay loop >}}
 
 These are three of the steps of the same slide, after one, three and four presses.
 
