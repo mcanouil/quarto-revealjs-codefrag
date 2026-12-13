@@ -1,0 +1,31 @@
+---
+format:
+  revealjs:
+    theme: default
+    code-annotations: select
+    controls: false
+    progress: false
+    slide-number: false
+    hash: true
+    menu: false
+    width: 900
+    height: 270
+revealjs-plugins:
+  - codefrag
+filters:
+  - codefrag
+---
+
+## Annotated code {#annotations}
+
+```r
+library(dplyr)                          # <1>
+starwars |>                             # <2>
+  filter(species == "Droid") |>         # <3>
+  select(name, height, mass)            # <4>
+```
+
+1. Load the package.
+2. Start from the dataset.
+3. Keep the droids.
+4. Keep three columns.

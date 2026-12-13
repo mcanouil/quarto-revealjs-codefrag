@@ -68,6 +68,25 @@ On a slide they all arrive at once, so the audience reads the last note while th
 `codefrag` makes each annotation a fragment.
 The arrow keys step through them, the tooltip appears as each is revealed, and an annotation can share a step with the highlight that covers its lines.
 
+## See it in action
+
+The sample slide has four annotations.
+The clip presses the Right Arrow key four times, and the tooltip moves to the next marker on each press.
+
+{{< clip assets/gallery/codefrag-clip.mp4 poster=assets/gallery/codefrag-poster.png autoplay loop >}}
+
+These are three of the steps of the same slide, after one, three and four presses.
+
+::: {layout-ncol=3}
+
+![After one press](assets/gallery/codefrag-revealjs-1.png){group="revealjs" fig-alt="The slide after one press of the Right Arrow key: the first marker of the R code is open, with the tooltip Load the package." width="1280" height="384" loading="lazy"}
+
+![After three presses](assets/gallery/codefrag-revealjs-2.png){group="revealjs" fig-alt="The slide after three presses: the third marker is open, with the tooltip Keep the droids." width="1280" height="384" loading="lazy"}
+
+![After four presses](assets/gallery/codefrag-revealjs-3.png){group="revealjs" fig-alt="The slide after four presses: the fourth marker is open, with the tooltip Keep three columns." width="1280" height="384" loading="lazy"}
+
+:::
+
 ## Quick start
 
 ```yaml
@@ -96,7 +115,7 @@ revealjs-plugins:
 
 The [preview deck](preview.html) is built by this site: press the arrow keys and each annotation arrives in turn.
 
-![](preview.html){.embed-art loading="lazy" title="A deck stepping through code annotations" style="--atelier-embed-art-ratio: 1.78;"}
+![](preview.html){.embed-art loading="lazy" title="A deck stepping through code annotations" fig-alt="The preview deck, embedded: a slide of R code with numbered markers, where each press of the Right Arrow key opens the next annotation." style="--atelier-embed-art-ratio: 1.78;"}
 
 See the [Reference](reference.qmd) for every option, and the [Examples](examples.qmd) for the source behind the deck.
 

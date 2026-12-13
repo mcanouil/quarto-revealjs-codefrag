@@ -1,0 +1,62 @@
+version: 1
+root: ..
+build: _samples
+output: assets/gallery
+base-path: "/quarto-revealjs-codefrag"
+inputs:
+  - _samples
+  - ../_extensions/codefrag
+  - _scripts/capture.sh
+  - _scripts/render-samples.sh
+  - _scripts/sync-extension.sh
+shots:
+  - name: codefrag-clip
+    source: _output/codefrag.html
+    kind: video
+    viewport: {width: 960, height: 288}
+    aria-label: "Four presses of the Right Arrow key open the four annotations of an R code block in turn."
+    description: "A slide titled Annotated code shows four lines of R code that load dplyr and filter the starwars data, with a numbered marker, 1 to 4, at the end of each line. The clip starts with no tooltip open, then presses the Right Arrow key four times. The first press shows the tooltip for marker 1, Load the package. Each next press moves the tooltip to the next marker: Start from the dataset, Keep the droids, and Keep three columns."
+    steps:
+      - wait: 1000
+      - press: ArrowRight
+      - wait: 1800
+      - press: ArrowRight
+      - wait: 1800
+      - press: ArrowRight
+      - wait: 1800
+      - press: ArrowRight
+      - wait: 2000
+  - name: codefrag-poster
+    source: _output/codefrag.html
+    kind: revealjs
+    target: "#/annotations"
+    viewport: {width: 960, height: 288}
+    steps:
+      - press: ArrowRight
+      - press: ArrowRight
+  - name: codefrag-revealjs-1
+    source: _output/codefrag.html
+    kind: revealjs
+    target: "#/annotations"
+    viewport: {width: 1280, height: 384}
+    steps:
+      - press: ArrowRight
+  - name: codefrag-revealjs-2
+    source: _output/codefrag.html
+    kind: revealjs
+    target: "#/annotations"
+    viewport: {width: 1280, height: 384}
+    steps:
+      - press: ArrowRight
+      - press: ArrowRight
+      - press: ArrowRight
+  - name: codefrag-revealjs-3
+    source: _output/codefrag.html
+    kind: revealjs
+    target: "#/annotations"
+    viewport: {width: 1280, height: 384}
+    steps:
+      - press: ArrowRight
+      - press: ArrowRight
+      - press: ArrowRight
+      - press: ArrowRight
