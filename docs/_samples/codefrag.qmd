@@ -9,14 +9,14 @@ format:
     hash: true
     menu: false
     width: 900
-    height: 506
+    height: 270
 revealjs-plugins:
   - codefrag
 filters:
   - codefrag
 ---
 
-## Stepping through annotations {#annotations}
+## Annotated code {#annotations}
 
 ```r
 library(dplyr)                          # <1>

@@ -13,9 +13,9 @@ shots:
   - name: codefrag-clip
     source: _output/codefrag.html
     kind: video
-    viewport: {width: 960, height: 540}
-    aria-label: "The arrow key steps through four code annotations, one at a time."
-    description: "A slide titled Stepping through annotations shows four lines of R code that load dplyr and filter the starwars data, with a numbered marker, 1 to 4, at the end of each line. The reader presses the Right Arrow key four times. The first press shows the tooltip for marker 1, Load the package. Each next press moves the tooltip to the next marker: Start from the dataset, Keep the droids, and Keep three columns."
+    viewport: {width: 960, height: 288}
+    aria-label: "Four presses of the Right Arrow key open the four annotations of an R code block in turn."
+    description: "A slide titled Annotated code shows four lines of R code that load dplyr and filter the starwars data, with a numbered marker, 1 to 4, at the end of each line. The clip starts with no tooltip open, then presses the Right Arrow key four times. The first press shows the tooltip for marker 1, Load the package. Each next press moves the tooltip to the next marker: Start from the dataset, Keep the droids, and Keep three columns."
     steps:
       - wait: 1000
       - press: ArrowRight
@@ -30,7 +30,7 @@ shots:
     source: _output/codefrag.html
     kind: revealjs
     target: "#/annotations"
-    viewport: {width: 960, height: 540}
+    viewport: {width: 960, height: 288}
     steps:
       - press: ArrowRight
       - press: ArrowRight
@@ -38,14 +38,14 @@ shots:
     source: _output/codefrag.html
     kind: revealjs
     target: "#/annotations"
-    viewport: {width: 1280, height: 720}
+    viewport: {width: 1280, height: 384}
     steps:
       - press: ArrowRight
   - name: codefrag-revealjs-2
     source: _output/codefrag.html
     kind: revealjs
     target: "#/annotations"
-    viewport: {width: 1280, height: 720}
+    viewport: {width: 1280, height: 384}
     steps:
       - press: ArrowRight
       - press: ArrowRight
@@ -54,7 +54,7 @@ shots:
     source: _output/codefrag.html
     kind: revealjs
     target: "#/annotations"
-    viewport: {width: 1280, height: 720}
+    viewport: {width: 1280, height: 384}
     steps:
       - press: ArrowRight
       - press: ArrowRight
