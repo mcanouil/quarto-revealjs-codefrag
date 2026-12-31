@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: A wrong option no longer stops a Quarto 2 build. Both versions now show a warning and write the page. (#44)
+
 ## 1.4.0 (2026-12-02)
 
 - fix: Set the options under `revealjs-codefrag` in place of `extensions.codefrag`. Before, Quarto copied the whole `extensions` map, with the options of every other extension, into the Reveal.js configuration of the page.
