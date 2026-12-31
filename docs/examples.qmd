@@ -310,7 +310,7 @@ The render prints both and finishes:
 
 ```text
 (W) [codefrag] patch-tooltip-overflows: is not a recognised key and was ignored.
-(E) [codefrag] enabled: must be of type "boolean", got "string".
+(W) [codefrag] enabled: must be of type "boolean", got "string".
 ```
 
 The same check reads the attributes of each code block.
